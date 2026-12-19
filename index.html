@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAL - PCT Bénin</title>
+<style>
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#f2f4f8;color:#111}
+header{background:#0b4a8a;color:#fff;padding:16px;text-align:center}
+header h1{margin:0;font-size:22px}
+.wrap{max-width:920px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.admin{background:#fff7e6;border:2px dashed #ff7a00}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+.blue{background:#0b6ed6;color:#fff} .orange{background:#ff7a00;color:#fff} .grey{background:#e9edf2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;margin:6px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border:1px solid #333;padding:8px;text-align:left;vertical-align:top} th{background:#0b4a8a;color:#fff}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#e8f3ff;font-size:12px;font-weight:700}
+.locked{opacity:.5;pointer-events:none}
+h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
+</style>
+</head>
+<body>
+<div id="ecranDemarrage" style="text-align:center;padding:20px 10px;background:#fff;border-radius:16px">
+<div style="text-align:center;margin:10px 0">
+  <div style="width:110px;height:110px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#0b4a8a 0%,#ff7a00 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,0.2);border:4px solid white;outline:2px solid #0b4a8a">
+    <div style="text-align:center;line-height:1">
+      <div style="font-size:32px;font-weight:900;color:white;letter-spacing:2px">HAL</div>
+      <div style="font-size:10px;color:white;font-weight:700;margin-top:2px">PCT • BÉNIN</div>
+    </div>
+  </div>
+  <div style="font-size:13px;color:#666;margin-top:6px;font-weight:600">Tout pour la PCT</div>
+</div>
+<div style="display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap">
+<button id="btn6" class="btn blue" onclick="changerNiveau('6eme')">📘 6ème</button>
+<button id="btn5" class="btn grey" onclick="changerNiveau('5eme')">📗 5ème</button>
+<button id="btn4" class="btn grey" onclick="changerNiveau('4eme')">📙 4ème</button>
+<button id="btn3" class="btn grey" onclick="changerNiveau('3eme')">📕 3ème</button>
+</div>
+<h1 id="titreNiveau" style="margin:8px 0 0;font-size:38px;color:#0b4a8a;text-align:center">PCT <span style="color:#ff7a00">6ème</span></h1>
+<p style="margin:4px 0">📖 Cours - 📄 Fiches - 📝 Épreuves + ✅ Corrigés</p>
+<p>Physique - Chimie - Technologie | Bénin | 6ème - 5ème - 4ème - 3ème</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px">
+<button class="btn blue" onclick="allerApprenant()">🎓 Espace Apprenant<br><small>Cours, fiches et exercices</small></button>
+<button class="btn orange" onclick="allerCollegue()">👥 Espace Collègue<br><small>Pack à télécharger</small></button>
+<button class="btn grey" onclick="deverrouillerAdmin()">🔐 Espace Admin<br><small>Mot de passe</small></button>
+</div>
+<button class="btn grey" style="margin-top:12px" onclick="document.getElementById('ecranDemarrage').style.display='none'">ENTRER DANS L'APPLI →</button>
+</div>
+<header><h1>PCT - V2 - HAL</h1><p>Cours - Fiches - Épreuves + Corrigés • Format IGPM 2026-2027 • Neutre pour tous les collègues</p>
+<p>Progression officielle IGPM : <b id="progTxt">55%</b> - <span id="progLabel">1er Trimestre - SA1 à SA3</span></p></header>
+<div class="wrap">
+<div class="card admin">
+<h2>🔐 Espace Admin - Toi seul</h2>
+<p>Seul toi peux changer la progression. Clique pour débloquer.</p>
+<button class="btn orange" onclick="deverrouillerAdmin()">🔐 DÉBLOQUER ESPACE ADMIN</button>
+<div id="adminZone" style="display:none">
+<p>Change le % d'exécution chaque semaine. L'appli bloque les SA pas encore vues.</p>
+<label>Progression actuelle (%) : <input type="number" id="progInput" value="55" min="0" max="100" oninput="changerProg()"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div id="boutonsProg6">
+<button class="btn grey" onclick="setProg(37)">37% - Fin SA2 6ème</button>
+<button class="btn grey" onclick="setProg(55)">55% - Fin SA3 6ème</button>
+<button class="btn grey" onclick="setProg(86)">86% - Fin SA5 6ème</button>
+<button class="btn grey" onclick="setProg(100)">100% - Fin SA6 6ème</button>
+</div>
+<div id="boutonsProg5" style="display:none">
+<button class="btn grey" onclick="setProg(32.5)">32.5% - Fin SA2 5ème</button>
+<button class="btn grey" onclick="setProg(55)">55% - Fin SA3 5ème</button>
+<button class="btn grey" onclick="setProg(68.5)">68.5% - Fin SA4 5ème</button>
+<button class="btn grey" onclick="setProg(82)">82% - Fin SA5 5ème</button>
+<button class="btn grey" onclick="setProg(100)">100% - Fin SA6 5ème</button>
+</div>
+<div id="boutonsProg4" style="display:none">
+<button class="btn grey" onclick="setProg(37)">37% - Fin SA2 4ème</button>
+<button class="btn grey" onclick="setProg(59.5)">59.5% - Fin SA3 4ème</button>
+<button class="btn grey" onclick="setProg(77.5)">77.5% - Fin SA4 4ème</button>
+<button class="btn grey" onclick="setProg(100)">100% - Fin SA6 4ème</button>
+</div>
+<div id="boutonsProg3" style="display:none">
+<button class="btn grey" onclick="setProg(23.5)">23.5% - Fin SA1 3ème</button>
+<button class="btn grey" onclick="setProg(46)">46% - Fin SA2 3ème</button>
+<button class="btn grey" onclick="setProg(59.5)">59.5% - Fin SA3 3ème</button>
+<button class="btn grey" onclick="setProg(73)">73% - Fin SA4 3ème</button>
+<button class="btn grey" onclick="setProg(86.5)">86.5% - Fin SA5 3ème</button>
+<button class="btn grey" onclick="setProg(100)">100% - Fin SA6 3ème</button>
+</div>
+</div>
+<p id="adminMsg" style="font-weight:700;color:#0b6ed6"></p>
+</div>
+</div>
+<div class="card" style="border:2px solid #0b4a8a">
+<h2>📚 Bibliothèque - Tous tes documents officiels</h2>
+<p>Cherche n'importe quel document au programme, et télécharge-le.</p>
+<input id="searchDoc" placeholder="Cherche : programme 3ème, guide 4ème, fiche 6ème, épreuve, suivi progression..." oninput="rechercherDoc()">
+<div id="listeDocs"></div>
+</div>
+<div class="card" style="border:2px dashed #ff7a00;background:#fff7e6">
+<h2>🤖 Générateur IA - Document NOUVEAU, INÉDIT</h2>
+<p>L'IA utilise tes documents comme <b>guides</b>, elle ne recopie <b>jamais</b> l'exemple. Elle crée un document nouveau selon tes exigences.</p>
+<label>Niveau : <select id="iaNiveau"><option value="6eme">6ème</option><option value="5eme">5ème</option><option value="4eme">4ème</option><option value="3eme">3ème</option></select></label>
+<label>Ce que tu veux générer : <select id="iaType"><option>Fiche Apprenante</option><option>Fiche Enseignante (Fiche Pédagogique)</option><option>Épreuve + Corrigé + Grille C1/C2/C3</option><option>Guide - Extrait SA</option><option>Programme - Extrait SA</option></select></label>
+<label style="display:block;margin:8px 0"><input type="checkbox" id="iaSansSA" onchange="toggleSA()"> <b>⬜ Sans SA précise - Programme complet / Toutes les SA</b></label>
+<label>SA à combiner (coche 1 à 3 SA) :</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;background:#fff;padding:10px;border-radius:8px;border:1px solid #ccc">
+<label><input type="checkbox" class="iaSAcheck" value="SA1" checked> SA1</label>
+<label><input type="checkbox" class="iaSAcheck" value="SA2"> SA2</label>
+<label><input type="checkbox" class="iaSAcheck" value="SA3"> SA3</label>
+<label><input type="checkbox" class="iaSAcheck" value="SA4"> SA4</label>
+<label><input type="checkbox" class="iaSAcheck" value="SA5"> SA5</label>
+<label><input type="checkbox" class="iaSAcheck" value="SA6"> SA6</label>
+</div>
+<p><small>💡 Exemple : Pour un devoir 3ème, coche SA1 + SA2. Pour un devoir 6ème, coche SA1 + SA3. L'IA va équilibrer l'épreuve.</small></p>
+<label>Tes exigences (très important) : <textarea id="iaExigences" rows="4" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px" placeholder="Ex : Contexte : marché de Gbèto-Zê, durée 2H, 6 questions, Partie 1 = 8 pts, Partie 2 = 24 pts, avec calcul de dilution C1.V1 = C2.V2, niveau facile pour CEG Gbèto..."></textarea></label>
+<button class="btn orange" onclick="genererPromptIA()">🤖 GÉNÉRER LE PROMPT POUR L'IA</button>
+<button class="btn blue" onclick="copierPromptIA()">📋 COPIER LE PROMPT</button>
+<div id="promptIA" style="background:#fff;padding:12px;border-radius:8px;margin-top:10px;white-space:pre-wrap;font-size:13px"></div>
+<p><small>Après copie, colle le prompt ici dans WhatsApp Meta AI, je te génère le document nouveau.</small></p>
+</div>
+<div id="listeSA"></div>
+<div id="resultat"></div>
+<div id="bloc6eme">
+<h2>1. Choisis ta SA</h2>
+<div class="grid" id="saList"></div>
+<p><b>SA choisie :</b> <span id="saChoisie">SA1 - Le courant électrique</span> <span id="saLock"></span></p>
+<label>Établissement : <input id="etab" placeholder="Ex : CEG ...................."></label>
+<label>Enseignant(e) : <input id="prof" placeholder="Nom et Prénom(s)"></label>
+<label>Année scolaire : <input id="annee" value="2026-2027"></label>
+<div class="card">
+<h2>2. Espace Apprenant - Cours complet + Recherche</h2>
+<input id="search" placeholder="Recherche : conducteur, combustion, dioxygène, pollution, tam-tam..." oninput="rechercher()">
+<div id="coursZone"></div>
+</div>
+<div class="card">
+<h2>3. Espace Collègue - Générateur Pack Complet</h2>
+<p>Structure IGPM verrouillée : 1H30, Partie 1 = 6 pts, Partie 2 = 12 pts, Perfectionnement = 2 pts. Total 20.</p>
+<label>Type : <select id="typeEpreuve"><option>Devoir Surveillé</option><option>Interrogation</option><option>Exercice d'entraînement</option></select></label>
+<button class="btn orange" onclick="generer()">GÉNÉRER LE PACK COMPLET</button>
+<button class="btn blue" onclick="telechargerWord()">TÉLÉCHARGER TOUT EN WORD (.doc)</button>
+<button class="btn grey" onclick="window.print()">IMPRIMER / PDF</button>
+<div id="pack"></div>
+</div>
+</div>
+</div>
+<script>
+const DATA = {
+ SA1:{titre:"Le courant électrique",cd:"CD1",duree:"20h",seuil:0,cours:`<b>SA1 - Sous-activités :</b><br><b>4.1</b> Parties d'une lampe : culot, plot central, filament, tige métallique. Parties d'une pile : borne positive (+), borne négative (-).<br><b>4.2</b> Allumer une lampe avec une pile : circuit fermé = lampe brille, circuit ouvert = lampe éteinte. Pile = générateur, lampe = récepteur.<br><b>4.3</b> Schématisation : symboles normalisés pile, lampe, interrupteur, fil de connexion. Sens conventionnel du courant : de + vers - à l'extérieur de la pile.<br><b>4.4</b> Adaptation : lampe brille normalement si tension lampe ≈ tension pile. Sous-tension si tension lampe > tension pile. Surtension si tension lampe < tension pile.<br><b>4.5</b> Conducteurs : fer, cuivre, aluminium laissent passer. Isolants : plastique, bois, gomme, craie empêchent le passage.<br><b>4.6</b> Association piles : en série et en concordance U = U1+U2. En opposition U = |U1-U2|.<br><b>4.7</b> Association lampes : en série, si une grille les autres s'éteignent. En dérivation, si une grille les autres continuent. Court-circuit = danger.`,epreuve:{ctx:"Des apprenants de 6ème doivent être évalués sur l'adaptation d'une lampe à une pile et l'association de plusieurs lampes ou piles.",p1:"1-1 Texte à trous : culot, plot central, générateur, positive, négative, conducteur, isolant. | 1-2 Vraie / Fausse (3 affirmations). | 1-3 QCM (3 questions).",p2:"2-1 Citer éléments + schéma normalisé (3 pts) | 2-2 Préciser éclat des lampes (2 pts) | 2-3 Justifier adaptée / sous-tension / surtension (2 pts) | 2-4 Association piles + calcul U = 1,5+1,5=3V (2 pts) | 2-5 Association lampes (1,5 pt) | 2-6 Lampe grillée (1,5 pt)",fiche:"Objectif : Identifier les éléments d'un circuit, schématiser, adapter tension, associer piles et lampes. Matériel : piles plates/rondes, lampes, interrupteurs, fils, pinces crocodiles, porte-lampe. Déroulement : Immersion / Réalisation (TP 1 à 6) / Retour-Projection. Évaluation formative obligatoire à chaque séance."}},
+ SA2:{titre:"Fabrication d'une lampe de poche + Réparation circuit vélo",cd:"CD2",duree:"12h",seuil:20,cours:`<b>SA2 :</b><br><b>1.</b> Lampe de poche : éléments essentiels - pile, lampe, interrupteur, réflecteur, boîtier, fils. Rôle de chaque partie.<br><b>2.</b> Réparation vélo : éléments du circuit - dynamo, lampe avant/arrière, fils. Types de pannes : fil coupé, lampe grillée, mauvais contact, dynamo déréglée. Techniques : vérifier continuité, remplacer, resserrer, tester.`,epreuve:{ctx:"Des apprenants doivent fabriquer une lampe de poche et réparer le circuit électrique d'un vélo.",p1:"1-1 Texte à trous : éléments lampe de poche. | 1-2 Vraie / Fausse. | 1-3 QCM.",p2:"2-1 Schéma lampe de poche (3 pts) | 2-2 Rôle des parties (2 pts) | 2-3 Panne vélo (2 pts) | 2-4 Technique d'intervention (2 pts) | 2-5 Choix matériau (1,5 pt) | 2-6 Sécurité (1,5 pt)",fiche:"Objectif : Fabriquer une lampe de poche et réparer un circuit de vélo. Matériel : contre-plaqué, clous, réflecteur, papier aluminium, colle, scotch, boîtier, ressort, scie, marteau, pinces. Démarche technologique."}},
+ SA3:{titre:"Quelques combustions vives",cd:"CD1",duree:"16h",seuil:37,cours:`<b>SA3 :</b><br><b>1.</b> Combustion bougie : produits = eau + dioxyde de carbone. Buée sur bocal froid = eau. Eau de chaux se trouble = dioxyde de carbone.<br><b>2.</b> Combustion bois et pétrole : mêmes produits, vitesses différentes.<br><b>3.</b> Constituants de l'air : diazote 78%, dioxygène 21%. Le dioxygène est le comburant.<br><b>4.</b> Triangle du feu : combustible + comburant + énergie d'activation. Enlever un élément = éteindre le feu. Lutte : sable, couverture, extincteur. Ne jamais mettre d'eau sur feu de pétrole.`,epreuve:{ctx:"Des apprenants doivent être évalués sur les combustions vives : produits, conditions, lutte contre l'incendie.",p1:"1-1 Texte à trous : combustion, combustible, dioxygène, dioxyde de carbone, eau, énergie, comburant. | 1-2 Vraie / Fausse. | 1-3 QCM.",p2:"2-1 Produits combustion bougie + expériences (3 pts) | 2-2 Flamme s'éteint sous bocal (2 pts) | 2-3 Couvercle sur feu cuisine (2 pts) | 2-4 Triangle du feu feu de brousse (2 pts) | 2-5 Comparer bougie / pétrole (1,5 pt) | 2-6 Danger allumettes + pétrole (1,5 pt)",fiche:"Objectif : Identifier les produits d'une combustion vive, expliquer le triangle du feu, proposer des moyens de lutte. Matériel : bougie, bois, pétrole, bocal, eau de chaux, allumettes."}},
+ SA4:{titre:"L'eau + Distillateur + Glace",cd:"CD1 + CD2",duree:"14h",seuil:55,cours:`<b>SA4 :</b><br><b>Partie A - Changements d'état :</b> Solide - liquide - gazeux. Solidification, fusion, vaporisation, évaporation, condensation, sublimation.<br><b>Partie B - Technologie :</b> Fabrication d'un distillateur : évaporation puis condensation pour obtenir de l'eau pure. Dispositif pour obtenir de la glace : solidification de l'eau liquide.`,epreuve:{ctx:"Des apprenants doivent être évalués sur les changements d'état de l'eau et la fabrication d'un distillateur.",p1:"1-1 Texte à trous : états et changements. | 1-2 Vraie / Fausse. | 1-3 QCM.",p2:"2-1 Schéma distillateur (3 pts) | 2-2 Solidification / Fusion (2 pts) | 2-3 Vaporisation (2 pts) | 2-4 Expérience glace (2 pts) | 2-5 Comparer évaporation / ébullition (1,5 pt) | 2-6 Utilisation vie courante (1,5 pt)",fiche:"Objectif : Identifier les changements d'état de l'eau et fabriquer un distillateur. Matériel : eau, glaçons, casserole, couvercle, tuyau, récipient."}},
+ SA5:{titre:"La pollution de l'air",cd:"CD3",duree:"18h",seuil:64,cours:`<b>SA5 :</b><br><b>Causes :</b> Usines, transports, agriculture (engrais), domestique (déchets), feux de brousse.<br><b>Effets :</b> Pluies acides, gaz d'échappement, changements climatiques, maladies respiratoires.<br><b>Solutions :</b> Filtres sur usines, transport en commun, covoiturage, agriculture bio, reboisement, recyclage, tri des déchets. Développement durable = répondre aux besoins du présent sans compromettre les générations futures.`,epreuve:{ctx:"Des apprenants doivent prendre position face à la pollution de l'air dans leur localité.",p1:"1-1 Texte à trous : pollution, causes, gaz. | 1-2 Vraie / Fausse. | 1-3 QCM.",p2:"2-1 Tableau Causes / Solutions (3 pts) | 2-2 Effets feux de brousse (2 pts) | 2-3 Pluies acides (2 pts) | 2-4 Prise de position (2 pts) | 2-5 Changements climatiques (1,5 pt) | 2-6 Développement durable (1,5 pt)",fiche:"Objectif : Identifier les causes et effets de la pollution, prendre position, proposer des solutions durables. Stratégie : enquête, recherche documentaire, débat."}},
+ SA6:{titre:"Fabrication d'un instrument de production de son",cd:"CD2",duree:"8h",seuil:86,cours:`<b>SA6 :</b><br><b>Types :</b> Instruments à membrane (tam-tam), à corde (guitare), à vent (flûte), à percussion (castagnettes).<br><b>Fabrication tam-tam :</b> Boîtes vides de tomate ou lait, grands ballons ou sac plastique, bâtonnets, colle, fil nylon, papier dur. Outils : ouvre-boîte, couteau. Étapes : expression du besoin, exploration, choix du matériau, mise en œuvre, objectivation.`,epreuve:{ctx:"Des apprenants doivent fabriquer un instrument de production de son.",p1:"1-1 Texte à trous : types d'instruments. | 1-2 Vraie / Fausse. | 1-3 QCM.",p2:"2-1 Schéma tam-tam (3 pts) | 2-2 Rôle membrane (2 pts) | 2-3 Choix matériau (2 pts) | 2-4 Fabrication (2 pts) | 2-5 Fonctionnement (1,5 pt) | 2-6 Amélioration (1,5 pt)",fiche:"Objectif : Fabriquer un instrument de son. Matériel : boîtes, ballons, bâtonnets, colle, fil. Démarche technologique complète."}}
+};
+let cur="SA1"; let prog=55;
+let adminOK = false;
+let niveau = "6eme";
+const DATA_5EME = {
+  "SA1": { titre:"Le courant électrique alternatif", heures:"16h", prog: 16, cours:"Production du courant avec aimant + bobine + galvanomètre. Génératrice de bicyclette. Courant du secteur : alternatif, 220V. Tournevis testeur pour identifier phase / neutre.", tp:"TP1: Aimant + bobine / TP2: Production courant / TP3: Génératrice bicyclette / TP4: Visualisation courant secteur / TP5: Tournevis testeur", eval:"Électrisation, électrocution, tournevis testeur, production courant" },
+  "SA2": { titre:"Protection des personnes et des biens contre les dangers du courant", heures:"12h", prog: 28, cours:"Dangers : électrisation, électrocution, brûlure, incendie, court-circuit. Protections : fusible, disjoncteur, disjoncteur différentiel, mise à la terre. Gestes de secours.", tp:"Pas de TP - Étude de cas + démonstration disjoncteur / fusible", eval:"Citer dangers, donner protections, gestes de secours" },
+  "SA3": { titre:"Structure de la matière", heures:"16h", prog: 55, cours:"Atome, molécule, symbole, formule chimique. Mole, masse molaire. Concentration massique et molaire. Solutions diluée / concentrée / saturée.", tp:"TP1: Modèle moléculaire / TP2: Mélanges et séparation / TP3: Préparation solution", eval:"Calcul de mole, masse molaire, concentration" },
+  "SA4": { titre:"Propagation rectiligne de la lumière", heures:"16h", prog: 68, cours:"Corps opaque / translucide / transparent. Propagation rectiligne. Ombre, pénombre. Réflexion, miroir plan. Applications : périscope, kaléidoscope.", tp:"TP1: Opaque / translucide / transparent / TP2: Propagation rectiligne / TP3: Réflexion", eval:"Tracer rayon, expliquer ombre, réflexion" },
+  "SA5": { titre:"Propriétés physiques des gaz", heures:"14h", prog: 82, cours:"Existence des gaz, forme, volume, masse. Expansibilité, compressibilité, élasticité. Transvasement, dilatation, pression.", tp:"TP1: Existence gaz / TP2: Transvasement / TP3: Pression / TP4: Dilatation", eval:"Propriétés des gaz, pression, transvasement" },
+  "SA6": { titre:"Dilatation des liquides - Thermomètre à alcool", heures:"14h", prog: 100, cours:"Chaleur / température. Conduction, convection, rayonnement. Équilibre thermique. Dilatation / contraction. Fabrication thermomètre à alcool.", tp:"TP1: Modes de propagation chaleur / TP2: Équilibre thermique", eval:"Expliquer dilatation, fabriquer thermomètre" }
+};
+const DATA_4EME = {
+  "SA1": { titre:"Mesures électriques - Loi d'Ohm", heures:"16h", prog: 37, cours:"Ampèremètre, voltmètre, multimètre. Formule I = Calibre x n / N. Unicité I en série, additivité I en dérivation, additivité U en série. Loi d'Ohm U = R x I.", tp:"TP: Mesure I et U / Vérification loi d'Ohm", eval:"Mesurer I, U, appliquer U = R x I" },
+  "SA2": { titre:"Structure atome - Métaux usuels", heures:"16h", prog: 37, cours:"Atome: noyau + électrons. Structure électronique, période, groupe, valence. Ionisation. Métaux: fer, cuivre, aluminium, zinc. Alliages.", tp:"TP: Modèle atome / Électrisation par frottement", eval:"Structure électronique, ion, alliage" },
+  "SA3": { titre:"Interactions - Forces et poulies", heures:"18h", prog: 59.5, cours:"3e loi Newton, dynamomètre, poids, tension fil/ressort, réaction support, poussée d'Archimède. Résultantes. Poulies et palans.", tp:"TP: Mesure force / Poussée Archimède / Poulies", eval:"Bilan forces, moment, poulie" },
+  "SA4": { titre:"Étude de quelques molécules", heures:"16h", prog: 77.5, cours:"Formules, liaisons covalentes: H2, Cl2, O2, N2, CO2, méthane, butane. Combustion C, S, Fe dans dioxygène.", tp:"TP: Modèles moléculaires / Combustion", eval:"Formule, liaison, combustion" },
+  "SA5": { titre:"Propagation de la lumière", heures:"14h", prog: 91, cours:"Ombre, pénombre, cône d'ombre. Source ponctuelle / étendue. Phases lunaires, éclipses, réfraction.", tp:"TP: Ombre / Éclipses / Réfraction", eval:"Ombre, éclipse, réfraction" },
+  "SA6": { titre:"Fabrication dynamomètre et chambre noire", heures:"8h", prog: 100, cours:"Dynamomètre: ressort, étalonnage, graduations. Chambre noire: boîte, trou, écran, image.", tp:"TP: Fabrication dynamomètre + chambre noire", eval:"Fabriquer dynamomètre, chambre noire" }
+};
+const DATA_3EME = {
+  "SA1": { titre:"Équilibre d'un solide et conversion d'énergie", heures:"20h", prog: 23.5, cd:"CD1", cours:"Équilibre stable / indifférent / instable. Solide en translation : 2 forces, 3 forces concourantes, forces parallèles. Solide mobile autour d'un axe fixe : théorème des moments, M = F x d. Leviers 3 types, treuil. Travail W = F x l (translation), W = M x θ (rotation). Puissance P = W / t. Énergie : cinétique, potentielle, mécanique. Chaîne énergétique, conversion, rendement η = E utile / E totale. Q = m.c.Δθ.", tp:"TP1: Équilibre 2 forces / TP2: 3 forces concourantes / TP3: Moments - leviers / TP4: Travail - puissance - énergie", eval:"Bilan forces, moment, levier, travail, puissance, rendement, Q = m.c.Δθ" },
+  "SA2": { titre:"Quelques réactions chimiques en solution aqueuse", heures:"18h", prog: 46, cd:"CD1 + CD3", cours:"Verrerie : bécher, erlenmeyer, fiole jaugée, pipette, éprouvette. Préparation solution : C = m / V, dilution C1.V1 = C2.V2, dissolution. Solutions ioniques / non ioniques. Acide / basique / neutre, pH, indicateurs colorés (papier pH, BBT, hélianthine). Réaction HCl + NaOH : HCl + NaOH → NaCl + H2O. Acides + métaux usuels : Fe, Zn, Al → H2. Ions en solution : tests. Électrolyse : HCl, chlorure de fer II, chlorure de cuivre II.", tp:"TP1: Préparation solution / TP2: Dilution / TP3: pH - indicateurs / TP4: Acide-base / TP5: Acides + métaux / TP6: Tests ions / TP7: Électrolyse", eval:"Concentration, dilution, pH, réaction acide-base, électrolyse - MODÈLE GBÈTO DILUTION" },
+  "SA3": { titre:"L'énergie électrique, un besoin indispensable", heures:"14h", prog: 59.5, cd:"CD1", cours:"Production : alternateur, dynamo, centrales (thermique, hydraulique, solaire, éolienne). Distribution, transformateur. Tension continue / alternative, secteur 220V. Puissance P = U x I. Énergie E = P x t, kWh. Loi de Joule : Q = R.I².t. Effet Joule : chauffage, fusible. W = m.c.Δθ. Bilan énergétique d'un circuit.", tp:"TP1: Puissance - énergie / TP2: Effet Joule - bilan énergétique", eval:"P = U.I, E = P.t, loi de Joule, bilan énergétique" },
+  "SA4": { titre:"Fabrication d'un détecteur de courant électrique et d'un électrolyseur", heures:"10h", prog: 73, cd:"CD2", cours:"Détecteur de courant : pile 4,5V, transistor BD 137 / 139 ou 2N 1711, DEL, résistors 330Ω et 470Ω, domino, fils, boîtier. Principe transistor : IC = β.IB, petit courant base commande grand courant collecteur. Électrolyseur : vase plastique transparent, électrodes graphite / cuivre / fer, cathode (-), anode (+). Démarche technologique : besoin → circonscrire → explorer → choisir → mettre en œuvre → objectiver → améliorer.", tp:"TP: Fabrication détecteur + électrolyseur", eval:"Schéma détecteur, rôle transistor, cathode / anode" },
+  "SA5": { titre:"Combustion complète de quelques hydrocarbures et réaction de polymérisation", heures:"14h", prog: 86.5, cd:"CD1 + CD3", cours:"Hydrocarbures saturés : méthane CH4, éthane C2H6, propane C3H8, butane C4H10. Insaturés : éthylène C2H4, acétylène C2H2. Combustion complète : hydrocarbure + O2 → CO2 + H2O. Ex : CH4 + 2O2 → CO2 + 2H2O. Préparation acétylène : carbure de calcium + eau. Polymérisation : éthylène → polyéthylène, chlorure de vinyle → PVC. Matières plastiques : avantages / inconvénients, recyclage.", tp:"TP1: Combustion hydrocarbure / TP2: Préparation acétylène / TP3: Polymérisation - plastiques", eval:"Formule hydrocarbure, équation combustion, polymérisation" },
+  "SA6": { titre:"L'optique au service de l'homme", heures:"12h", prog: 100, cd:"CD1 + CD2", cours:"Lentilles minces : convergente / divergente. Foyer principal image F', distance focale f, vergence C = 1 / f (dioptrie δ). Relation de conjugaison : 1 / P' - 1 / P = 1 / f. Grandissement γ = P' / P. Construction d'image : 3 rayons. Loupe. Défauts œil : myopie (lentille divergente), hypermétropie (lentille convergente), presbytie. Lumière blanche : dispersion, arc-en-ciel, disque de Newton, synthèse.", tp:"TP1: Types lentilles / TP2: Foyer - distance focale / TP3: Conjugaison - grandissement / TP4: Construction image - œil", eval:"Vergence, conjugaison, construction image, correction œil, dispersion" }
+};
+const DOCS = [
+ {nom:"Programme 6ème - Version certifiée 2020", niveau:"6eme", type:"Programme", fichier:"docs/Programme-6eme.pdf"},
+ {nom:"Guide 6ème - Version certifiée 2020", niveau:"6eme", type:"Guide", fichier:"docs/Guide-6eme.pdf"},
+ {nom:"Fiches Apprenante + Enseignante 6ème - CEG Gbèto", niveau:"6eme", type:"Fiche", fichier:"docs/Fiches-6eme.pdf"},
+ {nom:"Programme 5ème", niveau:"5eme", type:"Programme", fichier:"docs/Programme-5eme.pdf"},
+ {nom:"Guide 5ème", niveau:"5eme", type:"Guide", fichier:"docs/Guide-5eme.pdf"},
+ {nom:"Programme 4ème", niveau:"4eme", type:"Programme", fichier:"docs/Programme-4eme.pdf"},
+ {nom:"Guide 4ème", niveau:"4eme", type:"Guide", fichier:"docs/Guide-4eme.pdf"},
+ {nom:"Programme 3ème - Version certifiée Décembre 2020", niveau:"3eme", type:"Programme", fichier:"docs/Programme-3eme.pdf"},
+ {nom:"Guide 3ème - 213 pages - Version certifiée 2020", niveau:"3eme", type:"Guide", fichier:"docs/Guide-3eme.pdf"},
+ {nom:"Fiches Apprenante + Enseignante 3ème - CEG Gbèto - 40 pages", niveau:"3eme", type:"Fiche", fichier:"docs/Fiches-3eme.pdf"},
+ {nom:"Épreuve modèle 3ème - Gbèto Dilution + Grille C1/C2/C3", niveau:"3eme", type:"Épreuve modèle", fichier:"docs/Epreuve-modele-3eme.pdf"},
+ {nom:"Fiche de suivi progression 3ème 2026-2027 - IGPM", niveau:"3eme", type:"Suivi progression", fichier:"docs/Suivi-progression-3eme.pdf"},
+];
+function getDataNiveau(niv){
+  if(niv==="5eme") return DATA_5EME;
+  if(niv==="4eme") return DATA_4EME;
+  if(niv==="3eme") return DATA_3EME;
+  return DATA;
+}
+function genererGrilleER(sa, niveauLabel, titreEpreuve){
+  let ptsTotal = (niveauLabel==="4eme" || niveauLabel==="3eme") ? 36 : 20;
+  return `<div class="card"><h2>Éléments de Réponse et Grille d'Appréciation</h2><p><b>CEG GBETO 2026-2027</b> - ${titreEpreuve} - ${niveauLabel} - Épreuve de PCT</p><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#0b4a8a;color:white"><th style="border:1px solid #ccc;padding:6px">N°</th><th style="border:1px solid #ccc;padding:6px">Éléments de réponse et Critères</th><th style="border:1px solid #ccc;padding:6px">C1 - Pertinence</th><th style="border:1px solid #ccc;padding:6px">C2 - Cohérence</th><th style="border:1px solid #ccc;padding:6px">C3 - Exactitude</th></tr><tr><td style="border:1px solid #ccc;padding:6px">1.1</td><td style="border:1px solid #ccc;padding:6px">Définition attendue + principe</td><td style="border:1px solid #ccc;padding:6px">Réponse donnée - 0,25</td><td style="border:1px solid #ccc;padding:6px">Raisonnement s'appuie sur la formule - 0,5</td><td style="border:1px solid #ccc;padding:6px">Réponse juste avec unité - 1,5</td></tr><tr><td style="border:1px solid #ccc;padding:6px">2.1</td><td style="border:1px solid #ccc;padding:6px">Calcul + mode opératoire</td><td style="border:1px solid #ccc;padding:6px">Calcul fait - 0,5</td><td style="border:1px solid #ccc;padding:6px">Raisonnement avec formule - 1</td><td style="border:1px solid #ccc;padding:6px">Calcul juste avec unité - 1</td></tr></table><p style="margin-top:10px"><b>CRITÈRE DE PERFECTIONNEMENT (4 PTS)</b><br>L'attribution, à une copie, de la note de perfectionnement est conditionnée par l'obtention d'un total non arrondi de 24 points sur le total des ${ptsTotal} points.</p><button class="btn blue" onclick="window.print()">🖨️ Imprimer Grille</button></div>`;
+}
+function genererFiche(k){
+  let data = getDataNiveau(niveau)[k];
+  if(!data){ alert("SA introuvable"); return; }
+  let zone = document.getElementById('resultat') || document.getElementById('pack');
+  if(!zone){ alert("Ajoute un div id='resultat'"); return; }
+  zone.innerHTML = `<div class="card"><h2>Fiche - ${niveau} - ${k} : ${data.titre}</h2><p><b>Cours:</b> ${data.cours}</p><p><b>TP:</b> ${data.tp || ""}</p><p><b>Évaluation:</b> ${data.eval || ""}</p></div>`;
+  zone.scrollIntoView();
+}
+function genererEpreuve(sa){
+  let data = getDataNiveau(niveau)[sa];
+  if(!data){ alert("SA introuvable"); return; }
+  let duree = (niveau==="4eme" || niveau==="3eme") ? "2H" : "1H30";
+  let coef = (niveau==="4eme" || niveau==="3eme") ? "02" : "01";
+  let zone = document.getElementById('resultat') || document.getElementById('pack');
+  if(!zone){ alert("Ajoute un div id='resultat'"); return; }
+  zone.innerHTML = `<div class="card"><h2>Épreuve PCT - ${niveau} - ${sa} : ${data.titre}</h2><p>Durée: ${duree} - Coef: ${coef}</p><p><b>Contexte (nouveau, inédit) :</b> Situation-problème à générer avec l'IA à partir du modèle Gbèto.</p><p><b>Partie 1: Mobilisation des ressources</b><br>Questions de cours sur : ${data.cours}</p><p><b>Partie 2: Résolution de problème</b><br>${niveau==="3eme" ? "A - Chimie + B - Physique, comme ton modèle Gbèto dilution + grille C1/C2/C3" : niveau==="4eme" ? "A - Chimie + B - Physique, comme ton modèle Janox / Bella" : "Problème avec calculs et explications"}</p></div>` + genererGrilleER(sa, niveau, `${sa} - ${data.titre}`);
+  zone.scrollIntoView();
+}
+function changerNiveau(nv){
+  niveau = nv;
+  if(document.getElementById('btn6')) document.getElementById('btn6').className = nv==="6eme" ? "btn blue" : "btn grey";
+  if(document.getElementById('btn5')) document.getElementById('btn5').className = nv==="5eme" ? "btn blue" : "btn grey";
+  if(document.getElementById('btn4')) document.getElementById('btn4').className = nv==="4eme" ? "btn blue" : "btn grey";
+  if(document.getElementById('btn3')) document.getElementById('btn3').className = nv==="3eme" ? "btn blue" : "btn grey";
+  if(document.getElementById('titreNiveau')) document.getElementById('titreNiveau').innerHTML = nv==="6eme" ? 'PCT <span style="color:#ff7a00">6ème</span>' : nv==="5eme" ? 'PCT <span style="color:#ff7a00">5ème</span>' : nv==="4eme" ? 'PCT <span style="color:#ff7a00">4ème</span>' : 'PCT <span style="color:#ff7a00">3ème</span>';
+  if(document.getElementById('boutonsProg6')) document.getElementById('boutonsProg6').style.display = nv==="6eme" ? "block" : "none";
+  if(document.getElementById('boutonsProg5')) document.getElementById('boutonsProg5').style.display = nv==="5eme" ? "block" : "none";
+  if(document.getElementById('boutonsProg4')) document.getElementById('boutonsProg4').style.display = nv==="4eme" ? "block" : "none";
+  if(document.getElementById('boutonsProg3')) document.getElementById('boutonsProg3').style.display = nv==="3eme" ? "block" : "none";
+  if(document.getElementById('bloc6eme')) document.getElementById('bloc6eme').style.display = nv==="6eme" ? "block" : "none";
+  if(nv==="4eme"){ if(document.getElementById('saList')) document.getElementById('saList').innerHTML=""; if(document.getElementById('pack')) document.getElementById('pack').innerHTML=""; afficherSA4eme(); }
+  else if(nv==="5eme"){ if(document.getElementById('saList')) document.getElementById('saList').innerHTML=""; if(document.getElementById('pack')) document.getElementById('pack').innerHTML=""; afficherSA5eme(); }
+  else if(nv==="3eme"){ if(document.getElementById('saList')) document.getElementById('saList').innerHTML=""; if(document.getElementById('pack')) document.getElementById('pack').innerHTML=""; afficherSA3eme(); }
+  else { if(document.getElementById('listeSA')) document.getElementById('listeSA').innerHTML=""; if(document.getElementById('resultat')) document.getElementById('resultat').innerHTML=""; renderSA(); rechercher(); generer(); window.scrollTo(0,400); }
+}
+function afficherSA3eme(){
+  let zone = document.getElementById('listeSA');
+  if(!zone) return;
+  let html = "";
+  for(let k in DATA_3EME){ let s = DATA_3EME[k]; html += `<div class="card"><h3>${k} - ${s.titre} (${s.heures}) - ${s.cd}</h3><p><b>Cours:</b> ${s.cours}</p><p><b>TP:</b> ${s.tp}</p><p><b>Évaluation:</b> ${s.eval}</p><button class="btn blue" onclick="genererFiche('${k}')">📄 Fiche ${k}</button> <button class="btn orange" onclick="genererEpreuve('${k}')">📝 Épreuve ${k} + Grille ER</button></div>`; }
+  zone.innerHTML = html; window.scrollTo(0,400);
+}
+function afficherSA5eme(){
+  let zone = document.getElementById('listeSA');
+  if(!zone) return;
+  let html = "";
+  for(let k in DATA_5EME){ let s = DATA_5EME[k]; html += `<div class="card"><h3>${k} - ${s.titre} (${s.heures})</h3><p><b>Cours:</b> ${s.cours}</p><p><b>TP:</b> ${s.tp}</p><p><b>Évaluation:</b> ${s.eval}</p><button class="btn blue" onclick="genererFiche('${k}')">📄 Générer Fiche ${k}</button> <button class="btn orange" onclick="genererEpreuve('${k}')">📝 Générer Épreuve ${k}</button></div>`; }
+  zone.innerHTML = html; window.scrollTo(0,400);
+}
+function afficherSA4eme(){
+  let zone = document.getElementById('listeSA');
+  if(!zone) return;
+  let html = "";
+  for(let k in DATA_4EME){ let s = DATA_4EME[k]; html += `<div class="card"><h3>${k} - ${s.titre} (${s.heures})</h3><p><b>Cours:</b> ${s.cours}</p><p><b>TP:</b> ${s.tp}</p><p><b>Évaluation:</b> ${s.eval || ""}</p><button class="btn blue" onclick="genererFiche('${k}')">📄 Fiche ${k}</button> <button class="btn orange" onclick="genererEpreuve('${k}')">📝 Épreuve ${k} + Grille ER</button></div>`; }
+  zone.innerHTML = html; window.scrollTo(0,400);
+}
+function deverrouillerAdmin(){
+  let mdp = prompt("Mot de passe Admin (Toi seul) :");
+  if(mdp === "PCT2026"){ adminOK = true; alert("✅ Admin débloqué"); document.getElementById('adminZone').style.display="block"; }
+  else { alert("❌ Mauvais mot de passe"); }
+}
+function rechercherDoc(){
+  let input = document.getElementById('searchDoc');
+  let zone = document.getElementById('listeDocs');
+  if(!input || !zone) return;
+  let q=(input.value||"").toLowerCase();
+  let liste = DOCS.filter(d => (d.nom+" "+d.niveau+" "+d.type).toLowerCase().includes(q));
+  if(liste.length===0){ zone.innerHTML="<p>❌ Aucun document trouvé. Essaie : programme, guide, fiche, épreuve, suivi, 3ème, 4ème...</p>"; return; }
+  zone.innerHTML = liste.map(d=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>${d.nom}</b><br><span class="badge">${d.niveau} • ${d.type}</span></div><a href="${d.fichier}" download><button class="btn blue">⬇️ Télécharger</button></a></div>`).join('');
+}
+function toggleSA(){
+  let sans = document.getElementById('iaSansSA') && document.getElementById('iaSansSA').checked;
+  document.querySelectorAll('.iaSAcheck').forEach(c=>{ c.disabled = sans; if(sans) c.checked = false; });
+  if(!sans){ let first = document.querySelector('.iaSAcheck'); if(first) first.checked = true; }
+}
+function genererPromptIA(){
+  let nivEl = document.getElementById('iaNiveau');
+  let typeEl = document.getElementById('iaType');
+  let exigEl = document.getElementById('iaExigences');
+  if(!nivEl || !typeEl){ alert("Ajoute le bloc Générateur IA"); return; }
+  let niv = nivEl.value;
+  let type = typeEl.value;
+  let exig = (exigEl && exigEl.value) || "Aucune exigence particulière, niveau standard CEG Gbèto, conforme au programme officiel Bénin.";
+  let sansSA = document.getElementById('iaSansSA') && document.getElementById('iaSansSA').checked;
+  let coches = sansSA ? [] : Array.from(document.querySelectorAll('.iaSAcheck:checked')).map(c=>c.value);
+  if(!sansSA && coches.length===0){ alert("Coche au moins 1 SA, ou coche 'Sans SA précise'"); return; }
+  if(!sansSA && coches.length>3){ alert("Maximum 3 SA pour une épreuve pertinente. Décoche une SA."); return; }
+  let titreSA = ""; let refs = ""; let repartition = "";
+  if(sansSA){
+    titreSA = "SANS SA PRÉCISE - PROGRAMME COMPLET (Toutes les SA du niveau)";
+    refs = "Utilise tout le programme officiel du niveau "+niv+" : toutes les SA de SA1 à SA6, avec leurs cours, TP et évaluations.";
+    repartition = "Document de synthèse : couvre l'ensemble du programme de façon équilibrée, pas une seule SA. Un contexte fil rouge qui traverse plusieurs notions.";
+  } else {
+    titreSA = "SA COMBINÉES ("+coches.length+" SA) : "+coches.join(" + ");
+    refs = coches.map(sa=>{ let d = getDataNiveau(niv)[sa]; return d ? `${sa} - ${d.titre} : ${d.cours}` : `${sa}`; }).join("\n\n");
+    if(coches.length===1) repartition = "100% sur cette SA.";
+    if(coches.length===2) repartition = "Répartition équilibrée : 50% sur la 1ère SA + 50% sur la 2ème SA. Partie 1 : mélange des 2 SA. Partie 2 : un problème qui utilise les 2 SA ensemble, pas 2 problèmes séparés.";
+    if(coches.length===3) repartition = "Répartition équilibrée : 40% SA principale + 30% + 30%. Partie 1 : 1 question par SA. Partie 2 : un problème central qui combine les 3 SA de façon logique et pertinente, pas 3 problèmes séparés.";
+  }
+  let prompt = `Tu es un expert PCT Bénin, programme officiel MESTFP / INIFRCF, version certifiée Décembre 2020, format IGPM 2026-2027, CEG GBETO.\n\nMISSION : Génère un document NOUVEAU et INÉDIT, ne recopie JAMAIS l'exemple. Les documents que je t'ai envoyés (Programme, Guide, Fiches, Épreuve modèle) servent UNIQUEMENT de guides / références pédagogiques.\n\nDOCUMENT À GÉNÉRER : ${type}\nNIVEAU : ${niv}\n${titreSA}\n\nRÉFÉRENCES PÉDAGOGIQUES (guides, ne pas recopier) :\n${refs}\n\nRÈGLE DE COMBINAISON OBLIGATOIRE : ${repartition}\nL'épreuve doit être PERTINENTE : un seul contexte fil rouge qui relie toutes les SA, pas des questions déconnectées.\n\nEXIGENCES DE L'UTILISATEUR (à respecter obligatoirement) : ${exig}\n\nRÈGLES OBLIGATOIRES :\n- Contenu 100% nouveau, contexte inédit, local, Bénin, jamais le même que l'exemple.\n- Si c'est une Épreuve : structure IGPM, Durée ${(niv==="3eme"||niv==="4eme")?"2H, Coef 02":"1H30, Coef 01"}, Partie 1 Mobilisation + Partie 2 Résolution, + Corrigé détaillé + Grille C1 Pertinence / C2 Cohérence / C3 Exactitude + Perfectionnement 4 pts (condition 24 pts non arrondis).\n- Si c'est une Fiche Apprenante : Situation de départ, Activités, Informations à retenir, Évaluation formative.\n- Si c'est une Fiche Enseignante : Objectif, Compétence CD, Matériel, Déroulement Immersion / Réalisation / Retour-Projection, Évaluation.\n- Langage simple, adapté aux apprenants du Bénin, formules avec unités.`;
+  let zone = document.getElementById('promptIA');
+  if(zone) zone.textContent = prompt;
+}
+function copierPromptIA(){
+  let txt = document.getElementById('promptIA') ? document.getElementById('promptIA').textContent : "";
+  if(!txt){ alert("Clique d'abord sur GÉNÉRER LE PROMPT"); return; }
+  navigator.clipboard.writeText(txt).then(()=>alert("✅ Prompt copié ! Colle-le ici dans WhatsApp Meta AI, je te génère le document."));
+}
+function setProg(v){ prog=v; if(document.getElementById('progInput')) document.getElementById('progInput').value=v; changerProg(); }
+function changerProg(){
+  prog=parseFloat(document.getElementById('progInput').value||0);
+  if(document.getElementById('progTxt')) document.getElementById('progTxt').textContent=prog+"%";
+  let label=prog<37?"1er Trimestre - SA1 à SA2":prog<55?"1er Trimestre - SA1 à SA3":prog<86?"2ème Trimestre - SA4 à SA5":"3ème Trimestre - SA1 à SA6";
+  if(document.getElementById('progLabel')) document.getElementById('progLabel').textContent=label;
+  if(document.getElementById('adminMsg')) document.getElementById('adminMsg').textContent="✅ Progression mise à jour : "+prog+"% - "+label;
+  if(niveau==="6eme"){ renderSA(); rechercher(); generer(); }
+}
+function renderSA(){
+  let zone = document.getElementById('saList');
+  if(!zone) return;
+  zone.innerHTML = Object.keys(DATA).map(k=>{ let debloque = prog>=DATA[k].seuil; return `<button class="card ${debloque?'':'locked'}" style="text-align:left;cursor:pointer" onclick="choisir('${k}')"><b>${k} - ${DATA[k].titre}</b><br><span class="badge">${DATA[k].cd} • ${DATA[k].duree}</span><br><small>${debloque?'✅ Débloqué - Cliquer':'🔒 Bloqué - Pas encore vu (seuil '+DATA[k].seuil+'%)'}</small></button>`}).join('');
+}
+function choisir(k){ if(prog<DATA[k].seuil){ alert("Cette SA est encore bloquée. Progression actuelle "+prog+"%. Seuil pour "+k+" : "+DATA[k].seuil+"%. Change la progression dans l'Espace Admin."); return; } cur=k; document.getElementById('saChoisie').textContent = k+" - "+DATA[k].titre; document.getElementById('saLock').textContent=""; rechercher(); generer(); }
+function rechercher(){ const q=(document.getElementById('search').value||"").toLowerCase(); const c=DATA[cur].cours; document.getElementById('coursZone').innerHTML = `<p><b>Cours ${cur} - ${DATA[cur].titre}</b> (${DATA[cur].cd} - ${DATA[cur].duree})</p><p>${c}</p>${q?`<p><b>Recherche "${q}" :</b> ${c.toLowerCase().includes(q)?"✅ Trouvé dans ce cours.":"❌ Pas dans ce chapitre, essaye une autre SA débloquée."}</p>`:""}`; }
+function generer(){ const d=DATA[cur], etab=document.getElementById('etab').value||"....................", prof=document.getElementById('prof').value||"....................", annee=document.getElementById('annee').value; if(prog<d.seuil){ document.getElementById('pack').innerHTML=`<p style="color:red;font-weight:700">🔒 ${cur} est bloqué. Progression ${prog}% < seuil ${d.seuil}%. Change la progression dans l'Espace Admin.</p>`; return; } document.getElementById('pack').innerHTML = `<hr><h3>1. COURS - ${cur} - ${d.titre}</h3><p>${d.cours}</p><h3>2. FICHE ENSEIGNANT - ${cur}</h3><p>Établissement : ${etab} | Enseignant(e) : ${prof} | Année : ${annee} | Classe : 6ème | Cycle I | Discipline : PCT</p><p><b>Compétence :</b> ${d.cd} | <b>Durée :</b> ${d.duree}</p><p>${d.epreuve.fiche}</p><h3>3. ÉPREUVE - ${cur}</h3><p>Établissement : ${etab} | ${document.getElementById('typeEpreuve').value} | Classe : 6ème | Durée : 1H30 | Coef : 01 | Année : ${annee}</p><p><b>Compétences :</b> ${d.cd} | CTV8</p><p><b>Contexte :</b> ${d.epreuve.ctx}</p><p><b>PARTIE 1 - Mobilisation - 6 pts</b><br>${d.epreuve.p1}</p><p><b>PARTIE 2 - Résolution - 12 pts</b><br>${d.epreuve.p2}</p><h3>4. CORRIGÉ + GRILLE - En tableau</h3><table><tr><th>Consigne</th><th>Élément de réponse</th><th>C1</th><th>C2</th><th>C3</th><th>Note</th></tr><tr><td>1.1 - 2 pts</td><td>Voir texte à trous cours ${cur}</td><td>Texte complété 0,25</td><td>Mots justes 0,25 x 7 = 1,75</td><td>-</td><td>2</td></tr><tr><td>1.2 - 2 pts</td><td>Vraie / Fausse selon cours</td><td>Réponse donnée 0,5</td><td>Réponses justes 0,5 x 3 = 1,5</td><td>-</td><td>2</td></tr><tr><td>1.3 - 2 pts</td><td>QCM selon cours</td><td>Choix fait 0,5</td><td>Choix justes 0,5 x 3 = 1,5</td><td>-</td><td>2</td></tr><tr><td>2.1 - 3 pts</td><td>Voir cours ${cur}</td><td>0,5</td><td>0,5</td><td>Juste 0,5 x 4 = 2</td><td>3</td></tr><tr><td>2.2 - 2 pts</td><td>Voir cours ${cur}</td><td>Explication donnée 0,5</td><td>S'appuie sur ressources</td><td>Correcte 1,5</td><td>2</td></tr><tr><td>2.3 - 2 pts</td><td>Voir cours ${cur}</td><td>Justification 0,25</td><td>S'appuie sur cours 0,25</td><td>Correcte 1,5</td><td>2</td></tr><tr><td>2.4 - 2 pts</td><td>Voir cours ${cur}</td><td>Nom / Calcul 0,5</td><td>S'appuie sur cours 0,5</td><td>Correct 1</td><td>2</td></tr><tr><td>2.5 - 1,5 pt</td><td>Voir cours ${cur}</td><td>Réponse donnée 0,5</td><td>-</td><td>Juste 1</td><td>1,5</td></tr><tr><td>2.6 - 1,5 pt</td><td>Voir cours ${cur}</td><td>Explication donnée 0,5</td><td>-</td><td>Juste 1</td><td>1,5</td></tr><tr><td><b>Perfectionnement</b></td><td>Présentation 0,5 + Résultats 0,5 + Langue 1</td><td colspan="3">Condition : 12/18 aux critères minimaux</td><td><b>2</b></td></tr><tr><td colspan="5"><b>TOTAL</b></td><td><b>20</b></td></tr></table>`; }
+function telechargerWord(){ const html=document.getElementById('pack').innerHTML; const blob=new Blob(['<html><head><meta charset="utf-8"></head><body>'+html+'</body></html>'],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='PCT-6eme-'+cur+'-Pack-Complet.doc'; a.click(); }
+function allerApprenant(){ document.getElementById('ecranDemarrage').style.display='none'; document.getElementById('search').focus(); window.scrollTo(0,400); }
+function allerCollegue(){ document.getElementById('ecranDemarrage').style.display='none'; window.scrollTo(0,800); }
+rechercherDoc();
+changerProg();
+renderSA();
+rechercher();
+generer();
+</script>
+</body>
+</html>
