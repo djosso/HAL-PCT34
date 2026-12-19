@@ -96,10 +96,29 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <p>Cherche n'importe quel document au programme, et télécharge-le.</p>
 <input id="searchDoc" placeholder="Cherche : programme 3ème, guide 4ème, fiche 6ème, épreuve, suivi progression..." oninput="rechercherDoc()">
 <div id="listeDocs"></div>
+<p style="margin-top:10px"><a href="https://drive.google.com/drive/folders/1gGNNg3TxttQ0knUYJXKEbVDfqBUeraz6" target="_blank">📁 Ouvrir le dossier HAL-PCT-Ressources sur Drive (Tes ressources pour l'IA)</a></p>
 </div>
+
+<!-- NOUVEAU BLOC : IA AVEC TES RESSOURCES + OFFRE + PRO -->
+<div class="card" style="border:2px solid #1a73e8;background:#e8f0fe">
+<h2>🤖 Générer avec MES Ressources + Offre Découverte</h2>
+<p>L'IA utilise <b>UNIQUEMENT</b> tes ressources du dossier HAL-PCT-Ressources. Elle ne doit rien inventer hors programme Bénin.</p>
+<label>Chapitre rapide : <input id="chapitreRapide" placeholder="Ex: Les lentilles, La dilution..."></label>
+<button class="btn blue" onclick="genererAvecRessources()">🤖 GÉNÉRER AVEC MES RESSOURCES</button>
+<hr>
+<p>🎁 <b>1 Épreuve Gratuite</b> - 1ère fois seulement</p>
+<button class="btn orange" onclick="demanderGratuit()">📱 Demander mon épreuve gratuite sur WhatsApp</button>
+<p>📤 <b>Partage dans 3 groupes WhatsApp = 1 crédit gratuit</b></p>
+<button class="btn grey" onclick="partager3Groupes()">📤 Partager dans 3 groupes</button>
+<hr>
+<h3>💎 VERSION PRO</h3>
+<p>Fiches de cours : <b>500F</b> | Guide et Programme : <b>300F</b> | Épreuves + Corrigés : <b>500F / mois</b></p>
+<button class="btn orange" onclick="passerPro()">💳 Passer en PRO - WhatsApp</button>
+</div>
+
 <div class="card" style="border:2px dashed #ff7a00;background:#fff7e6">
 <h2>🤖 Générateur IA - Document NOUVEAU, INÉDIT</h2>
-<p>L'IA utilise tes documents comme <b>guides</b>, elle ne recopie <b>jamais</b> l'exemple. Elle crée un document nouveau selon tes exigences.</p>
+<p>L'IA utilise tes documents comme <b>guides</b>, elle ne recopie <b>jamais</b> l'exemple. Elle crée un document nouveau selon tes exigences. Ressources de base : <a href="https://drive.google.com/drive/folders/1gGNNg3TxttQ0knUYJXKEbVDfqBUeraz6" target="_blank">HAL-PCT-Ressources Drive</a></p>
 <label>Niveau : <select id="iaNiveau"><option value="6eme">6ème</option><option value="5eme">5ème</option><option value="4eme">4ème</option><option value="3eme">3ème</option></select></label>
 <label>Ce que tu veux générer : <select id="iaType"><option>Fiche Apprenante</option><option>Fiche Enseignante (Fiche Pédagogique)</option><option>Épreuve + Corrigé + Grille C1/C2/C3</option><option>Guide - Extrait SA</option><option>Programme - Extrait SA</option></select></label>
 <label style="display:block;margin:8px 0"><input type="checkbox" id="iaSansSA" onchange="toggleSA()"> <b>⬜ Sans SA précise - Programme complet / Toutes les SA</b></label>
@@ -145,6 +164,28 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 </div>
 </div>
 <script>
+const DRIVE_LINK = "https://drive.google.com/drive/folders/1gGNNg3TxttQ0knUYJXKEbVDfqBUeraz6";
+function genererAvecRessources(){
+  let chap = document.getElementById('chapitreRapide') ? document.getElementById('chapitreRapide').value : "";
+  if(!chap){ alert("Écris le chapitre d'abord. Ex: Les lentilles"); return; }
+  let prompt = "Tu es le Prof HAL PCT Bénin. Tu utilises UNIQUEMENT les ressources du dossier HAL-PCT-Ressources : " + DRIVE_LINK + " - Ne rien inventer hors programme officiel Bénin. Génère une épreuve PCT " + niveau + ", Chapitre : " + chap + ", avec 10 questions, barème, et grille de correction C1/C2/C3 détaillée. Style BEPC / devoir de classe, contexte local Bénin, document NOUVEAU et INÉDIT.";
+  let zone = document.getElementById('promptIA');
+  if(zone) zone.textContent = prompt;
+  navigator.clipboard.writeText(prompt).then(()=>{ alert("✅ Prompt copié ! Colle-le dans Meta AI ici sur WhatsApp."); });
+  window.scrollTo(0, document.getElementById('promptIA').offsetTop - 20);
+}
+function demanderGratuit(){
+  let chap = document.getElementById('chapitreRapide') ? document.getElementById('chapitreRapide').value : "au choix";
+  let msg = "Bonjour HAL, je veux mon épreuve GRATUITE PCT " + niveau + ", Chapitre : " + chap;
+  window.open("https://wa.me/2290196442279?text=" + encodeURIComponent(msg), "_blank");
+}
+function partager3Groupes(){
+  let text = "Découvre HAL PCT 1er Cycle, épreuves générées avec les vrais cours ! 1 épreuve gratuite ici : " + window.location.href;
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+}
+function passerPro(){
+  window.open("https://wa.me/2290196442279?text=" + encodeURIComponent("Bonjour HAL, je veux passer en PRO : Fiches 500F / Guide 300F / Épreuves+Corrigés 500F/mois"), "_blank");
+}
 const DATA = {
  SA1:{titre:"Le courant électrique",cd:"CD1",duree:"20h",seuil:0,cours:`<b>SA1 - Sous-activités :</b><br><b>4.1</b> Parties d'une lampe : culot, plot central, filament, tige métallique. Parties d'une pile : borne positive (+), borne négative (-).<br><b>4.2</b> Allumer une lampe avec une pile : circuit fermé = lampe brille, circuit ouvert = lampe éteinte. Pile = générateur, lampe = récepteur.<br><b>4.3</b> Schématisation : symboles normalisés pile, lampe, interrupteur, fil de connexion. Sens conventionnel du courant : de + vers - à l'extérieur de la pile.<br><b>4.4</b> Adaptation : lampe brille normalement si tension lampe ≈ tension pile. Sous-tension si tension lampe > tension pile. Surtension si tension lampe < tension pile.<br><b>4.5</b> Conducteurs : fer, cuivre, aluminium laissent passer. Isolants : plastique, bois, gomme, craie empêchent le passage.<br><b>4.6</b> Association piles : en série et en concordance U = U1+U2. En opposition U = |U1-U2|.<br><b>4.7</b> Association lampes : en série, si une grille les autres s'éteignent. En dérivation, si une grille les autres continuent. Court-circuit = danger.`,epreuve:{ctx:"Des apprenants de 6ème doivent être évalués sur l'adaptation d'une lampe à une pile et l'association de plusieurs lampes ou piles.",p1:"1-1 Texte à trous : culot, plot central, générateur, positive, négative, conducteur, isolant. | 1-2 Vraie / Fausse (3 affirmations). | 1-3 QCM (3 questions).",p2:"2-1 Citer éléments + schéma normalisé (3 pts) | 2-2 Préciser éclat des lampes (2 pts) | 2-3 Justifier adaptée / sous-tension / surtension (2 pts) | 2-4 Association piles + calcul U = 1,5+1,5=3V (2 pts) | 2-5 Association lampes (1,5 pt) | 2-6 Lampe grillée (1,5 pt)",fiche:"Objectif : Identifier les éléments d'un circuit, schématiser, adapter tension, associer piles et lampes. Matériel : piles plates/rondes, lampes, interrupteurs, fils, pinces crocodiles, porte-lampe. Déroulement : Immersion / Réalisation (TP 1 à 6) / Retour-Projection. Évaluation formative obligatoire à chaque séance."}},
  SA2:{titre:"Fabrication d'une lampe de poche + Réparation circuit vélo",cd:"CD2",duree:"12h",seuil:20,cours:`<b>SA2 :</b><br><b>1.</b> Lampe de poche : éléments essentiels - pile, lampe, interrupteur, réflecteur, boîtier, fils. Rôle de chaque partie.<br><b>2.</b> Réparation vélo : éléments du circuit - dynamo, lampe avant/arrière, fils. Types de pannes : fil coupé, lampe grillée, mauvais contact, dynamo déréglée. Techniques : vérifier continuité, remplacer, resserrer, tester.`,epreuve:{ctx:"Des apprenants doivent fabriquer une lampe de poche et réparer le circuit électrique d'un vélo.",p1:"1-1 Texte à trous : éléments lampe de poche. | 1-2 Vraie / Fausse. | 1-3 QCM.",p2:"2-1 Schéma lampe de poche (3 pts) | 2-2 Rôle des parties (2 pts) | 2-3 Panne vélo (2 pts) | 2-4 Technique d'intervention (2 pts) | 2-5 Choix matériau (1,5 pt) | 2-6 Sécurité (1,5 pt)",fiche:"Objectif : Fabriquer une lampe de poche et réparer un circuit de vélo. Matériel : contre-plaqué, clous, réflecteur, papier aluminium, colle, scotch, boîtier, ressort, scie, marteau, pinces. Démarche technologique."}},
@@ -303,7 +344,7 @@ function genererPromptIA(){
     if(coches.length===2) repartition = "Répartition équilibrée : 50% sur la 1ère SA + 50% sur la 2ème SA. Partie 1 : mélange des 2 SA. Partie 2 : un problème qui utilise les 2 SA ensemble, pas 2 problèmes séparés.";
     if(coches.length===3) repartition = "Répartition équilibrée : 40% SA principale + 30% + 30%. Partie 1 : 1 question par SA. Partie 2 : un problème central qui combine les 3 SA de façon logique et pertinente, pas 3 problèmes séparés.";
   }
-  let prompt = `Tu es un expert PCT Bénin, programme officiel MESTFP / INIFRCF, version certifiée Décembre 2020, format IGPM 2026-2027, CEG GBETO.\n\nMISSION : Génère un document NOUVEAU et INÉDIT, ne recopie JAMAIS l'exemple. Les documents que je t'ai envoyés (Programme, Guide, Fiches, Épreuve modèle) servent UNIQUEMENT de guides / références pédagogiques.\n\nDOCUMENT À GÉNÉRER : ${type}\nNIVEAU : ${niv}\n${titreSA}\n\nRÉFÉRENCES PÉDAGOGIQUES (guides, ne pas recopier) :\n${refs}\n\nRÈGLE DE COMBINAISON OBLIGATOIRE : ${repartition}\nL'épreuve doit être PERTINENTE : un seul contexte fil rouge qui relie toutes les SA, pas des questions déconnectées.\n\nEXIGENCES DE L'UTILISATEUR (à respecter obligatoirement) : ${exig}\n\nRÈGLES OBLIGATOIRES :\n- Contenu 100% nouveau, contexte inédit, local, Bénin, jamais le même que l'exemple.\n- Si c'est une Épreuve : structure IGPM, Durée ${(niv==="3eme"||niv==="4eme")?"2H, Coef 02":"1H30, Coef 01"}, Partie 1 Mobilisation + Partie 2 Résolution, + Corrigé détaillé + Grille C1 Pertinence / C2 Cohérence / C3 Exactitude + Perfectionnement 4 pts (condition 24 pts non arrondis).\n- Si c'est une Fiche Apprenante : Situation de départ, Activités, Informations à retenir, Évaluation formative.\n- Si c'est une Fiche Enseignante : Objectif, Compétence CD, Matériel, Déroulement Immersion / Réalisation / Retour-Projection, Évaluation.\n- Langage simple, adapté aux apprenants du Bénin, formules avec unités.`;
+  let prompt = `Tu es un expert PCT Bénin, programme officiel MESTFP / INIFRCF, version certifiée Décembre 2020, format IGPM 2026-2027, CEG GBETO.\n\nRESSOURCES DE RÉFÉRENCE OBLIGATOIRES - Utilise UNIQUEMENT ces ressources : ${DRIVE_LINK}\nDossier HAL-PCT-Ressources - Ne rien inventer hors programme.\n\nMISSION : Génère un document NOUVEAU et INÉDIT, ne recopie JAMAIS l'exemple. Les documents que je t'ai envoyés (Programme, Guide, Fiches, Épreuve modèle) servent UNIQUEMENT de guides / références pédagogiques.\n\nDOCUMENT À GÉNÉRER : ${type}\nNIVEAU : ${niv}\n${titreSA}\n\nRÉFÉRENCES PÉDAGOGIQUES (guides, ne pas recopier) :\n${refs}\n\nRÈGLE DE COMBINAISON OBLIGATOIRE : ${repartition}\nL'épreuve doit être PERTINENTE : un seul contexte fil rouge qui relie toutes les SA, pas des questions déconnectées.\n\nEXIGENCES DE L'UTILISATEUR (à respecter obligatoirement) : ${exig}\n\nRÈGLES OBLIGATOIRES :\n- Contenu 100% nouveau, contexte inédit, local, Bénin, jamais le même que l'exemple.\n- Si c'est une Épreuve : structure IGPM, Durée ${(niv==="3eme"||niv==="4eme")?"2H, Coef 02":"1H30, Coef 01"}, Partie 1 Mobilisation + Partie 2 Résolution, + Corrigé détaillé + Grille C1 Pertinence / C2 Cohérence / C3 Exactitude + Perfectionnement 4 pts (condition 24 pts non arrondis).\n- Si c'est une Fiche Apprenante : Situation de départ, Activités, Informations à retenir, Évaluation formative.\n- Si c'est une Fiche Enseignante : Objectif, Compétence CD, Matériel, Déroulement Immersion / Réalisation / Retour-Projection, Évaluation.\n- Langage simple, adapté aux apprenants du Bénin, formules avec unités.`;
   let zone = document.getElementById('promptIA');
   if(zone) zone.textContent = prompt;
 }
