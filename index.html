@@ -317,6 +317,27 @@ function deverrouillerAdmin(){
   if(mdp === "PCT2026"){ adminOK = true; alert("✅ Admin débloqué"); document.getElementById('adminZone').style.display="block"; }
   else { alert("❌ Mauvais mot de passe"); }
 }
+  // --- INSCRIPTION HAL ---
+function validerInscription(){
+  let nom = document.getElementById('insNom').value.trim();
+  let tel = document.getElementById('insTel').value.trim();
+  let classe = document.getElementById('insClasse').value;
+  let etab = document.getElementById('insEtab').value.trim();
+  if(!nom || !tel){ alert("Mets ton Nom et ton numéro WhatsApp pour entrer."); return; }
+  if(tel.length < 8){ alert("Numéro trop court. Ex: 0196442279"); return; }
+  let user = {nom:nom, tel:tel, classe:classe, etab:etab, date:new Date().toLocaleString()};
+  localStorage.setItem('halUser', JSON.stringify(user));
+  document.getElementById('ecranInscription').style.display='none';
+  alert("Bienvenue " + nom + " ! 🎉 Tu as 1 épreuve gratuite.");
+  // On envoie aussi sur WhatsApp pour que tu aies son numéro
+  // window.open("https://wa.me/2290196442279?text=" + encodeURIComponent("Nouvel inscrit HAL: " + nom + " - " + classe + " - " + etab + " - Tel: " + tel), "_blank");
+}
+
+// Si déjà inscrit, on ne montre pas l'écran
+let dejaInscrit = localStorage.getItem('halUser');
+if(dejaInscrit){
+  document.getElementById('ecranInscription').style.display='none';
+}
 function rechercherDoc(){
   let input = document.getElementById('searchDoc');
   let zone = document.getElementById('listeDocs');
@@ -397,4 +418,23 @@ generer();
   <p>📱 Téléphone / WhatsApp : <a href="tel:+2290196442279" style="color:#ffdd57;">+229 01 96 44 22 79</a></p>
 </div>
 </body>
+  <!-- INSCRIPTION OBLIGATOIRE HAL -->
+<div id="ecranInscription" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0b4a8a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px">
+  <div style="background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:center">
+    <div style="font-size:32px;font-weight:900;color:#0b4a8a">HAL <span style="color:#ff7a00">PCT</span></div>
+    <p style="margin:4px 0;color:#666">Inscris-toi pour accéder à l'appli</p>
+    <input id="insNom" placeholder="Nom et Prénom(s) *">
+    <input id="insTel" placeholder="Numéro WhatsApp * Ex: 0196442279" type="tel">
+    <select id="insClasse">
+      <option value="6eme">6ème</option>
+      <option value="5eme">5ème</option>
+      <option value="4eme">4ème</option>
+      <option value="3eme">3ème</option>
+      <option value="Collegue">Je suis Collègue / Enseignant</option>
+    </select>
+    <input id="insEtab" placeholder="Établissement Ex: CEG Gbèto">
+    <button class="btn orange" style="width:100%;margin-top:10px" onclick="validerInscription()">✅ ENTRER DANS L'APPLI →</button>
+    <p style="font-size:12px;color:#888">En t'inscrivant, tu acceptes de recevoir les infos HAL sur WhatsApp.</p>
+  </div>
+</div>
 </html>
