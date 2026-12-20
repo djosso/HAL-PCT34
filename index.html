@@ -111,9 +111,14 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <p>📤 <b>Partage dans 3 groupes WhatsApp = 1 crédit gratuit</b></p>
 <button class="btn grey" onclick="partager3Groupes()">📤 Partager dans 3 groupes</button>
 <hr>
-<h3>💎 VERSION PRO</h3>
-<p>Fiches de cours : <b>500F</b> | Guide et Programme : <b>300F</b> | Épreuves + Corrigés : <b>500F / mois</b></p>
-<button class="btn orange" onclick="passerPro()">💳 Passer en PRO - WhatsApp</button>
+<h3>💎 VERSION PRO - Paiement MTN MoMo / Moov Money</h3>
+<p>Choisis ton pack, tu paies et tu envoies la capture sur WhatsApp pour débloquer :</p>
+<div style="display:grid;gap:8px">
+<button class="btn orange" onclick="payerFiches()">📄 Fiches de cours - 500F - Payer avec FedaPay</button>
+<button class="btn blue" onclick="payerGuide()">📘 Guide et Programme - 300F - Payer avec FedaPay</button>
+<button class="btn orange" onclick="payerEpreuves()">📝 Épreuves + Corrigés - 500F / mois - Payer avec FedaPay</button>
+</div>
+<p style="font-size:13px">Après paiement, envoie la capture sur WhatsApp : <b>+229 01 96 44 22 79</b></p>
 </div>
 
 <div class="card" style="border:2px dashed #ff7a00;background:#fff7e6">
@@ -183,8 +188,14 @@ function partager3Groupes(){
   let text = "Découvre HAL PCT 1er Cycle, épreuves générées avec les vrais cours ! 1 épreuve gratuite ici : " + window.location.href;
   window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
 }
-function passerPro(){
-  window.open("https://wa.me/2290196442279?text=" + encodeURIComponent("Bonjour HAL, je veux passer en PRO : Fiches 500F / Guide 300F / Épreuves+Corrigés 500F/mois"), "_blank");
+function payerFiches(){
+  window.open('https://me.fedapay.com/hal-fiches-500f', '_blank');
+}
+function payerGuide(){
+  window.open('https://me.fedapay.com/hal-guide-300f', '_blank');
+}
+function payerEpreuves(){
+  window.open('https://me.fedapay.com/hal-Epreuve-500f', '_blank');
 }
 const DATA = {
  SA1:{titre:"Le courant électrique",cd:"CD1",duree:"20h",seuil:0,cours:`<b>SA1 - Sous-activités :</b><br><b>4.1</b> Parties d'une lampe : culot, plot central, filament, tige métallique. Parties d'une pile : borne positive (+), borne négative (-).<br><b>4.2</b> Allumer une lampe avec une pile : circuit fermé = lampe brille, circuit ouvert = lampe éteinte. Pile = générateur, lampe = récepteur.<br><b>4.3</b> Schématisation : symboles normalisés pile, lampe, interrupteur, fil de connexion. Sens conventionnel du courant : de + vers - à l'extérieur de la pile.<br><b>4.4</b> Adaptation : lampe brille normalement si tension lampe ≈ tension pile. Sous-tension si tension lampe > tension pile. Surtension si tension lampe < tension pile.<br><b>4.5</b> Conducteurs : fer, cuivre, aluminium laissent passer. Isolants : plastique, bois, gomme, craie empêchent le passage.<br><b>4.6</b> Association piles : en série et en concordance U = U1+U2. En opposition U = |U1-U2|.<br><b>4.7</b> Association lampes : en série, si une grille les autres s'éteignent. En dérivation, si une grille les autres continuent. Court-circuit = danger.`,epreuve:{ctx:"Des apprenants de 6ème doivent être évalués sur l'adaptation d'une lampe à une pile et l'association de plusieurs lampes ou piles.",p1:"1-1 Texte à trous : culot, plot central, générateur, positive, négative, conducteur, isolant. | 1-2 Vraie / Fausse (3 affirmations). | 1-3 QCM (3 questions).",p2:"2-1 Citer éléments + schéma normalisé (3 pts) | 2-2 Préciser éclat des lampes (2 pts) | 2-3 Justifier adaptée / sous-tension / surtension (2 pts) | 2-4 Association piles + calcul U = 1,5+1,5=3V (2 pts) | 2-5 Association lampes (1,5 pt) | 2-6 Lampe grillée (1,5 pt)",fiche:"Objectif : Identifier les éléments d'un circuit, schématiser, adapter tension, associer piles et lampes. Matériel : piles plates/rondes, lampes, interrupteurs, fils, pinces crocodiles, porte-lampe. Déroulement : Immersion / Réalisation (TP 1 à 6) / Retour-Projection. Évaluation formative obligatoire à chaque séance."}},
