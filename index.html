@@ -117,6 +117,11 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <button class="btn orange" onclick="payerFiches()">📄 Fiches de cours - 500F - Payer avec FedaPay</button>
 <button class="btn blue" onclick="payerGuide()">📘 Guide et Programme - 300F - Payer avec FedaPay</button>
 <button class="btn orange" onclick="payerEpreuves()">📝 Épreuves + Corrigés - 500F / mois - Payer avec FedaPay</button>
+  <hr>
+<h3>🔑 J'ai déjà payé, je débloque</h3>
+<input id="codePro" placeholder="Entre ton code Ex: HAL-FICHES-2026">
+<button class="btn blue" onclick="verifierCodePro()">🔓 DÉBLOQUER MON ACCÈS</button>
+<p id="msgCode" style="font-weight:700;color:green"></p>
 </div>
 <p style="font-size:13px">Après paiement, envoie la capture sur WhatsApp : <b>+229 01 96 44 22 79</b></p>
 </div>
@@ -197,6 +202,36 @@ function payerGuide(){
 function payerEpreuves(){
   window.open('https://me.fedapay.com/hal-Epreuve-500f', '_blank');
 }
+ // --- CODE DE DÉBLOCAGE PRO ---
+function verifierCodePro(){
+  let code = document.getElementById('codePro').value.trim().toUpperCase();
+  let msg = document.getElementById('msgCode');
+
+  if(code === "HAL-FICHES-2026"){
+    localStorage.setItem('halProFiches','oui');
+    msg.textContent = "✅ Fiches débloquées ! Tu peux télécharger.";
+  } else if(code === "HAL-GUIDE-2026"){
+    localStorage.setItem('halProGuide','oui');
+    msg.textContent = "✅ Guide débloqué ! Tu peux télécharger.";
+  } else if(code === "HAL-EPREUVE-2026"){
+    localStorage.setItem('halProEpreuves','oui');
+    msg.textContent = "✅ Épreuves débloquées ! Tu peux télécharger.";
+  } else if(code === "HAL2026"){
+    // Code Maitre pour toi, débloque tout
+    localStorage.setItem('halProFiches','oui');
+    localStorage.setItem('halProGuide','oui');
+    localStorage.setItem('halProEpreuves','oui');
+    msg.textContent = "✅ TOUT débloqué - Mode Admin";
+  } else {
+    msg.style.color = "red";
+    msg.textContent = "❌ Code faux. Envoie ta capture de paiement sur WhatsApp +229 01 96 44 22 79 pour recevoir le bon code.";
+    return;
+  }
+  msg.style.color = "green";
+  rechercherDoc(); // On rafraîchit la liste pour montrer les boutons Télécharger
+  alert("✅ Débloqué ! Tu peux maintenant télécharger.");
+}
+
 const DATA = {
  SA1:{titre:"Le courant électrique",cd:"CD1",duree:"20h",seuil:0,cours:`<b>SA1 - Sous-activités :</b><br><b>4.1</b> Parties d'une lampe : culot, plot central, filament, tige métallique. Parties d'une pile : borne positive (+), borne négative (-).<br><b>4.2</b> Allumer une lampe avec une pile : circuit fermé = lampe brille, circuit ouvert = lampe éteinte. Pile = générateur, lampe = récepteur.<br><b>4.3</b> Schématisation : symboles normalisés pile, lampe, interrupteur, fil de connexion. Sens conventionnel du courant : de + vers - à l'extérieur de la pile.<br><b>4.4</b> Adaptation : lampe brille normalement si tension lampe ≈ tension pile. Sous-tension si tension lampe > tension pile. Surtension si tension lampe < tension pile.<br><b>4.5</b> Conducteurs : fer, cuivre, aluminium laissent passer. Isolants : plastique, bois, gomme, craie empêchent le passage.<br><b>4.6</b> Association piles : en série et en concordance U = U1+U2. En opposition U = |U1-U2|.<br><b>4.7</b> Association lampes : en série, si une grille les autres s'éteignent. En dérivation, si une grille les autres continuent. Court-circuit = danger.`,epreuve:{ctx:"Des apprenants de 6ème doivent être évalués sur l'adaptation d'une lampe à une pile et l'association de plusieurs lampes ou piles.",p1:"1-1 Texte à trous : culot, plot central, générateur, positive, négative, conducteur, isolant. | 1-2 Vraie / Fausse (3 affirmations). | 1-3 QCM (3 questions).",p2:"2-1 Citer éléments + schéma normalisé (3 pts) | 2-2 Préciser éclat des lampes (2 pts) | 2-3 Justifier adaptée / sous-tension / surtension (2 pts) | 2-4 Association piles + calcul U = 1,5+1,5=3V (2 pts) | 2-5 Association lampes (1,5 pt) | 2-6 Lampe grillée (1,5 pt)",fiche:"Objectif : Identifier les éléments d'un circuit, schématiser, adapter tension, associer piles et lampes. Matériel : piles plates/rondes, lampes, interrupteurs, fils, pinces crocodiles, porte-lampe. Déroulement : Immersion / Réalisation (TP 1 à 6) / Retour-Projection. Évaluation formative obligatoire à chaque séance."}},
  SA2:{titre:"Fabrication d'une lampe de poche + Réparation circuit vélo",cd:"CD2",duree:"12h",seuil:20,cours:`<b>SA2 :</b><br><b>1.</b> Lampe de poche : éléments essentiels - pile, lampe, interrupteur, réflecteur, boîtier, fils. Rôle de chaque partie.<br><b>2.</b> Réparation vélo : éléments du circuit - dynamo, lampe avant/arrière, fils. Types de pannes : fil coupé, lampe grillée, mauvais contact, dynamo déréglée. Techniques : vérifier continuité, remplacer, resserrer, tester.`,epreuve:{ctx:"Des apprenants doivent fabriquer une lampe de poche et réparer le circuit électrique d'un vélo.",p1:"1-1 Texte à trous : éléments lampe de poche. | 1-2 Vraie / Fausse. | 1-3 QCM.",p2:"2-1 Schéma lampe de poche (3 pts) | 2-2 Rôle des parties (2 pts) | 2-3 Panne vélo (2 pts) | 2-4 Technique d'intervention (2 pts) | 2-5 Choix matériau (1,5 pt) | 2-6 Sécurité (1,5 pt)",fiche:"Objectif : Fabriquer une lampe de poche et réparer un circuit de vélo. Matériel : contre-plaqué, clous, réflecteur, papier aluminium, colle, scotch, boîtier, ressort, scie, marteau, pinces. Démarche technologique."}},
@@ -358,8 +393,21 @@ function rechercherDoc(){
   if(!input || !zone) return;
   let q=(input.value||"").toLowerCase();
   let liste = DOCS.filter(d => (d.nom+" "+d.niveau+" "+d.type).toLowerCase().includes(q));
-  if(liste.length===0){ zone.innerHTML="<p>❌ Aucun document trouvé. Essaie : programme, guide, fiche, épreuve, suivi, 3ème, 4ème...</p>"; return; }
-  zone.innerHTML = liste.map(d=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>${d.nom}</b><br><span class="badge">${d.niveau} • ${d.type}</span></div><a href="${d.fichier}" download><button class="btn blue">⬇️ Télécharger</button></a></div>`).join('');
+  if(liste.length===0){ zone.innerHTML="<p>❌ Aucun document trouvé.</p>"; return; }
+  zone.innerHTML = liste.map(d=>{
+    let aPayer = false;
+    let fonctionPayer = "payerFiches()";
+    let prix = "500F";
+    if(d.type === "Guide" || d.type === "Programme"){ aPayer = localStorage.getItem('halProGuide')!=='oui'; fonctionPayer="payerGuide()"; prix="300F"; }
+    else if(d.type.includes("Épreuve")){ aPayer = localStorage.getItem('halProEpreuves')!=='oui'; fonctionPayer="payerEpreuves()"; prix="500F"; }
+    else { aPayer = localStorage.getItem('halProFiches')!=='oui'; }
+
+    if(!aPayer){
+      return `<div class="card"><b>${d.nom}</b><br><span class="badge">${d.niveau} • ${d.type}</span><br><a href="${d.fichier}" download><button class="btn blue">⬇️ Télécharger</button></a></div>`;
+    } else {
+      return `<div class="card"><b>${d.nom}</b><br><span class="badge">${d.niveau} • ${d.type} • 🔒 PRO</span><br><button class="btn orange" onclick="${fonctionPayer}">🔒 Payer ${prix} pour débloquer</button></div>`;
+    }
+  }).join('');
 }
 function toggleSA(){
   let sans = document.getElementById('iaSansSA') && document.getElementById('iaSansSA').checked;
