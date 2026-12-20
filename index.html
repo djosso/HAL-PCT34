@@ -324,13 +324,27 @@ function validerInscription(){
   let classe = document.getElementById('insClasse').value;
   let etab = document.getElementById('insEtab').value.trim();
   if(!nom || !tel){ alert("Mets ton Nom et ton numéro WhatsApp pour entrer."); return; }
-  if(tel.length < 8){ alert("Numéro trop court. Ex: 0196442279"); return; }
+
   let user = {nom:nom, tel:tel, classe:classe, etab:etab, date:new Date().toLocaleString()};
   localStorage.setItem('halUser', JSON.stringify(user));
   document.getElementById('ecranInscription').style.display='none';
-  alert("Bienvenue " + nom + " ! 🎉 Tu as 1 épreuve gratuite.");
-  // On envoie aussi sur WhatsApp pour que tu aies son numéro
-  // window.open("https://wa.me/2290196442279?text=" + encodeURIComponent("Nouvel inscrit HAL: " + nom + " - " + classe + " - " + etab + " - Tel: " + tel), "_blank");
+  alert("Bienvenue " + nom + " ! 🎉 Inscription réussie.");
+
+  // --- ENVOI AUTO A L'ADMIN PAR EMAIL ---
+  fetch("https://formsubmit.co/ajax/adonailuc80@gmail.com", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      subject: "🔔 NOUVEL INSCRIT HAL-PCT - " + nom,
+      Nom: nom,
+      Telephone: tel,
+      Classe: classe,
+      Etablissement: etab,
+      Date: user.date,
+      _template: "table"
+    })
+  }).then(()=>{ console.log("Message auto envoyé à l'admin"); })
+  .catch(()=>{ console.log("Erreur envoi auto"); });
 }
 
 // Si déjà inscrit, on ne montre pas l'écran
