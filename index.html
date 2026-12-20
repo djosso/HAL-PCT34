@@ -472,6 +472,13 @@ changerProg();
 renderSA();
 rechercher();
 generer();
+  // --- NE PAS OUBLIER : Vérifier si déjà inscrit ---
+let dejaInscrit = localStorage.getItem('halUser');
+if(dejaInscrit){
+  let user = JSON.parse(dejaInscrit);
+  document.getElementById('ecranInscription').style.display='none';
+  console.log("Déjà inscrit : " + user.nom);
+}
 </script>
   <div style="text-align:center; padding:20px; background:#0f3d2e; color:white; margin-top:30px; border-radius:12px;">
   <h3>📞 Contact</h3>
