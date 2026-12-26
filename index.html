@@ -388,17 +388,35 @@ function validerInscription(){
     body:JSON.stringify({subject:"NOUVEL INSCRIT HAL-PCT - "+nom, Nom:nom, Telephone:tel, Classe:classe, Etablissement:etab, Date:user.date, _template:"table"})
   }).catch(()=>{});
 }
-  // --- CHOIX 2nde C ou D ---
+ // --- DONNÉES 2nde C/D - 6 SA ---
+const DATA_2NDE = {
+  SA1:{titre:"Le courant électrique dans les composants électriques", cd:"CD1", duree:"12 x 2H", seuil:0,
+       cours:"Dipôles passifs : résistor, photo-résistor, thermistor, varistor, diode au silicium, diode zener. Étude expérimentale du transistor. Dipôles actifs : générateur. Point de fonctionnement d'un circuit."},
+  SA2:{titre:"La matière et ses transformations", cd:"CD1", duree:"", seuil:20,
+       cours:"Élément chimique, atome, électrons, noyau (protons et neutrons), classification périodique, molécule et liaison covalente, ions monoatomiques et polyatomiques, équation-bilan, quantité de matière : la mole."},
+  SA3:{titre:"La réalisation d'un montage électronique", cd:"CD1/CD2/CD3", duree:"", seuil:40,
+       cours:"Montage électronique simple : amplificateur opérationnel, diode, transistor, résistors, photodiode. Courant continu, courant alternatif, voltmètre, multimètre, oscilloscope, tensions continues et variables."},
+  SA4:{titre:"Les ions en solution aqueuse", cd:"CD1", duree:"", seuil:55,
+       cours:"Chlorure de sodium, acide chlorhydrique, hydroxyde de sodium, réaction acide + base, tests d'identification des ions : chlorure, argent, sulfate, nitrate, fer II, fer III, cuivre II, zinc, aluminium."},
+  SA5:{titre:"Les chocs et collisions entre solides en mouvement", cd:"CD1", duree:"", seuil:75,
+       cours:"Mouvement, centre d'inertie, principe de l'inertie, vecteur quantité de mouvement, conservation du vecteur quantité de mouvement d'un système isolé."},
+  SA6:{titre:"La pollution des eaux superficielles et de la nappe phréatique", cd:"CD3", duree:"", seuil:90,
+       cours:"Analyse des eaux pour prendre position face à l'utilisation de certains produits chimiques."}
+};
+const DATA_2NDE_C = DATA_2NDE;
+const DATA_2NDE_D = DATA_2NDE;
+
 function ouvrirChoix2nde(){
   let z = document.getElementById('choixSerie2nde');
-  z.style.display = (z.style.display === 'none' || !z.style.display) ? 'block' : 'none';
+  if(z) z.style.display = (z.style.display === 'none' || !z.style.display) ? 'block' : 'none';
 }
+
 function choisirSerie2nde(serie){
   document.getElementById('choixSerie2nde').style.display = 'none';
-  niveau = serie; // 2ndeC ou 2ndeD
+  niveau = serie;
+  cur = 'SA1';
   try{ localStorage.setItem('halNiveau', serie); }catch(e){}
 
-  // Couleur des boutons niveau
   ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
     let b = document.getElementById(id);
     if(b) b.className = 'btn grey';
@@ -409,16 +427,44 @@ function choisirSerie2nde(serie){
     btn2.textContent = (serie === '2ndeC') ? '📘 2nde C' : '📙 2nde D';
   }
 
-  // Titre
   let titre = document.getElementById('titreNiveau');
   if(titre) titre.innerHTML = 'PCT <span style="color:#ff7a00">' + (serie === '2ndeC' ? '2nde C' : '2nde D') + '</span>';
 
-  // Si changerNiveau sait déjà gérer la 2nde, on l'appelle, sinon on attend les données
-  if(typeof DATA_2NDE_C !== 'undefined' || typeof DATA_2NDE_D !== 'undefined'){
-    changerNiveau(serie);
-  } else {
-    alert('✅ Tu es en ' + (serie === '2ndeC' ? '2nde C' : '2nde D') + '\n\nLes cours 2nde arrivent, on est en train de les ajouter SA par SA.');
+  renderSA2nde();
+  choisir2nde('SA1');
+  window.scrollTo(0,400);
+}
+
+function renderSA2nde(){
+  let zone = document.getElementById('saList');
+  if(!zone) return;
+  zone.innerHTML = Object.keys(DATA_2NDE).map(function(k){
+    let debloque = prog >= DATA_2NDE[k].seuil;
+    return `<button class="card ${debloque?'':'locked'}" style="text-align:left;cursor:pointer" onclick="choisir2nde('${k}')"><b>${k} - ${DATA_2NDE[k].titre}</b><br><span class="badge">${DATA_2NDE[k].cd} ${DATA_2NDE[k].duree ? '• '+DATA_2NDE[k].duree : ''}</span><br><small>${debloque?'✅ Débloqué - Cliquer':'🔒 Bloqué - Pas encore vu (seuil '+DATA_2NDE[k].seuil+'%)'}</small></button>`;
+  }).join('');
+}
+
+function choisir2nde(k){
+  if(prog < DATA_2NDE[k].seuil){
+    alert("Cette SA est encore bloquée. Progression actuelle "+prog+"%. Seuil pour "+k+" : "+DATA_2NDE[k].seuil+"%.");
+    return;
   }
+  cur = k;
+  let s = document.getElementById('saChoisie');
+  if(s) s.textContent = k + " - " + DATA_2NDE[k].titre;
+  let lock = document.getElementById('saLock');
+  if(lock) lock.textContent = "";
+  let zone = document.getElementById('coursZone');
+  if(zone) zone.innerHTML = `<p><b>Cours ${k} - ${DATA_2NDE[k].titre}</b> (${DATA_2NDE[k].cd})</p><p>${DATA_2NDE[k].cours}</p>`;
+  let pack = document.getElementById('pack');
+  if(pack) pack.innerHTML = `<p><b>${niveau === '2ndeC' ? '2nde C' : '2nde D'} - ${k}</b><br>${DATA_2NDE[k].titre}<br><br>Pack complet 2nde en cours d'ajout : cours détaillé, fiche et épreuve arrivent SA par SA.</p>`;
+}
+
+// Pour le Générateur IA : il doit reconnaître 2ndeC et 2ndeD
+const _ancienGetDataNiveau = (typeof getDataNiveau === 'function') ? getDataNiveau : null;
+function getDataNiveau2(niv){
+  if(niv === '2ndeC' || niv === '2ndeD' || niv === '2nde') return DATA_2NDE;
+  return _ancienGetDataNiveau ? _ancienGetDataNiveau(niv) : DATA;
 }
 function rechercherDoc(){
   let input = document.getElementById('searchDoc');
