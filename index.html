@@ -38,16 +38,17 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <button id="btn5" class="btn grey" onclick="changerNiveau('5eme')">📗 5ème</button>
 <button id="btn4" class="btn grey" onclick="changerNiveau('4eme')">📙 4ème</button>
 <button id="btn3" class="btn grey" onclick="changerNiveau('3eme')">📕 3ème</button>
-  <button id="btn2" class="btn grey" onclick="changerNiveau()">📓 2nde</button>
-
-<div id="choixSerie2nde" style="display:none;width:100%;text-align:center;margin-top:10px;padding:14px;background:#eef4fb;border:2px solid #0b4a8a;border-radius:12px">
+<button id="btn2" class="btn grey" onclick="ouvrirChoix2nde()">📓 2nde</button>
+</div>
+<div id="choixSerie2nde" style="display:none;max-width:420px;margin:10px auto;text-align:center;padding:14px;background:#eef4fb;border:2px solid #0b4a8a;border-radius:12px">
 <p style="margin:0 0 10px;font-weight:900;color:#0b4a8a">Choisis ta série en 2nde :</p>
 <button class="btn blue" onclick="choisirSerie2nde('2ndeC')">📘 2nde C</button>
 <button class="btn orange" onclick="choisirSerie2nde('2ndeD')">📙 2nde D</button>
 </div>
 <h1 id="titreNiveau" style="margin:8px 0 0;font-size:38px;color:#0b4a8a;text-align:center">PCT <span style="color:#ff7a00">6ème</span></h1>
-<p style="margin:4px 0">📖 Cours - 📄 Fiches - 📝 Épreuves + ✅ Corrigés</p>
-<p>Physique - Chimie - Technologie | Bénin | 6ème - 5ème - 4ème - 3ème</p>
+<p style="margin:4px 0;text-align:center">📖 Cours - 📄 Fiches - 📝 Épreuves + ✅ Corrigés</p>
+<p style="text-align:center">Physique - Chimie - Technologie | Bénin | 6ème - 5ème - 4ème - 3ème - 2nde</p>
+  
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px">
 <button class="btn blue" onclick="allerApprenant()">🎓 Espace Apprenant<br><small>Cours, fiches et exercices</small></button>
 <button class="btn orange" onclick="allerCollegue()">👥 Espace Collègue<br><small>Pack à télécharger</small></button>
