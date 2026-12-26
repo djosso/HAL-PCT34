@@ -40,13 +40,24 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <button id="btn3" class="btn grey" onclick="changerNiveau('3eme')">📕 3ème</button>
   <button id="btn2" class="btn grey" onclick="ouvrirChoix2nde()">📓 2nde</button>
 
-<div id="choixSerie2nde" style="display:none;width:100%;text-align:center;margin-top:10px;padding:14px;background:#eef4fb;border:2px solid #0b4a8a;border-radius:12px">
-  <p style="margin:0 0 10px;font-weight:900;color:#0b4a8a">Choisis ta série en 2nde :</p>
-  <button class="btn blue" style="min-width:130px" onclick="choisirSerie2nde('2ndeC')">📘 2nde C</button>
-  <button class="btn orange" style="min-width:130px" onclick="choisirSerie2nde('2ndeD')">📙 2nde D</button>
-  <br>
-  <button class="btn grey" style="margin-top:8px" onclick="document.getElementById('choixSerie2nde').style.display='none'">Annuler</button>
-</div>
+function choisirSerie2nde(serie){
+  document.getElementById('choixSerie2nde').style.display='none';
+  niveau = serie;
+  cur = 'SA1';
+  try{ localStorage.setItem('halNiveau', serie); }catch(e){}
+  ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
+    let b=document.getElementById(id); if(b) b.className='btn grey';
+  });
+  let btn2=document.getElementById('btn2');
+  btn2.className='btn blue';
+  btn2.textContent = (serie==='2ndeC') ? '📘 2nde C' : '📙 2nde D';
+  document.getElementById('titreNiveau').innerHTML='PCT <span style="color:#ff7a00">'+(serie==='2ndeC'?'2nde C':'2nde D')+'</span>';
+
+  filtrerParClasse();      // <-- c'est ça qui réaffiche bloc6eme pour la 2nde
+  renderSA2nde();
+  choisir2nde('SA1');
+  window.scrollTo(0,400);
+}
 </div>
 <h1 id="titreNiveau" style="margin:8px 0 0;font-size:38px;color:#0b4a8a;text-align:center">PCT <span style="color:#ff7a00">6ème</span></h1>
 <p style="margin:4px 0">📖 Cours - 📄 Fiches - 📝 Épreuves + ✅ Corrigés</p>
@@ -100,7 +111,7 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <p id="adminMsg" style="font-weight:700;color:#0b6ed6"></p>
 </div>
 </div>
-<div class="card" style="border:2px solid #0b4a8a">
+<div id="blocBiblio" class="card" style="border:2px solid #0b4a8a">
 <h2>📚 Bibliothèque - Tous tes documents officiels</h2>
 <p>Cherche n'importe quel document au programme, et télécharge-le.</p>
 <input id="searchDoc" placeholder="Cherche : programme 3ème, guide 4ème, fiche 6ème, épreuve, suivi progression..." oninput="rechercherDoc()">
@@ -109,8 +120,8 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 </div>
 
 <!-- NOUVEAU BLOC : IA AVEC TES RESSOURCES + OFFRE + PRO -->
-<div class="card" style="border:2px solid #1a73e8;background:#e8f0fe">
-<h2>🤖 Générer avec MES Ressources + Offre Découverte</h2>
+<div id="blocPro" class="card" style="border:2px solid #1a73e8;background:#e8f0fe">
+  <h2>🤖 Générer avec MES Ressources + Offre Découverte</h2>
 <p>L'IA utilise <b>UNIQUEMENT</b> tes ressources du dossier HAL-PCT-Ressources. Elle ne doit rien inventer hors programme Bénin.</p>
 <label>Chapitre rapide : <input id="chapitreRapide" placeholder="Ex: Les lentilles, La dilution..."></label>
 <button class="btn blue" onclick="genererAvecRessources()">🤖 GÉNÉRER AVEC MES RESSOURCES</button>
@@ -135,10 +146,10 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <p style="font-size:13px">Après paiement, envoie la capture sur WhatsApp : <b>+229 01 96 44 22 79</b></p>
 </div>
 
-<div class="card" style="border:2px dashed #ff7a00;background:#fff7e6">
-<h2>🤖 Générateur IA - Document NOUVEAU, INÉDIT</h2>
+<div id="blocIA" class="card" style="border:2px dashed #ff7a00;background:#fff7e6">
+  <h2>🤖 Générateur IA - Document NOUVEAU, INÉDIT</h2>
 <p>L'IA utilise tes documents comme <b>guides</b>, elle ne recopie <b>jamais</b> l'exemple. Elle crée un document nouveau selon tes exigences. Ressources de base : <a href="https://drive.google.com/drive/folders/1gGNNg3TxttQ0knUYJXKEbVDfqBUeraz6" target="_blank">HAL-PCT-Ressources Drive</a></p>
-<label>Niveau : <select id="iaNiveau"><option value="6eme">6ème</option><option value="5eme">5ème</option><option value="4eme">4ème</option><option value="3eme">3ème</option></select></label>
+<label>Niveau : <select id="iaNiveau"><option value="6eme">6ème</option><option value="5eme">5ème</option><option value="4eme">4ème</option><option value="3eme">3ème</option><option value="2ndeC">2nde C</option><option value="2ndeD">2nde D</option></select></label>
 <label>Ce que tu veux générer : <select id="iaType"><option>Fiche Apprenante</option><option>Fiche Enseignante (Fiche Pédagogique)</option><option>Épreuve + Corrigé + Grille C1/C2/C3</option><option>Guide - Extrait SA</option><option>Programme - Extrait SA</option></select></label>
 <label style="display:block;margin:8px 0"><input type="checkbox" id="iaSansSA" onchange="toggleSA()"> <b>⬜ Sans SA précise - Programme complet / Toutes les SA</b></label>
 <label>SA à combiner (coche 1 à 3 SA) :</label>
@@ -294,6 +305,7 @@ function getDataNiveau(niv){
   if(niv==="5eme") return DATA_5EME;
   if(niv==="4eme") return DATA_4EME;
   if(niv==="3eme") return DATA_3EME;
+  if(niv==="2ndeC" || niv==="2ndeD" || niv==="2nde") return DATA_2NDE;
   return DATA;
 }
 function genererGrilleER(sa, niveauLabel, titreEpreuve){
@@ -318,22 +330,62 @@ function genererEpreuve(sa){
   zone.innerHTML = `<div class="card"><h2>Épreuve PCT - ${niveau} - ${sa} : ${data.titre}</h2><p>Durée: ${duree} - Coef: ${coef}</p><p><b>Contexte (nouveau, inédit) :</b> Situation-problème à générer avec l'IA à partir du modèle Gbèto.</p><p><b>Partie 1: Mobilisation des ressources</b><br>Questions de cours sur : ${data.cours}</p><p><b>Partie 2: Résolution de problème</b><br>${niveau==="3eme" ? "A - Chimie + B - Physique, comme ton modèle Gbèto dilution + grille C1/C2/C3" : niveau==="4eme" ? "A - Chimie + B - Physique, comme ton modèle Janox / Bella" : "Problème avec calculs et explications"}</p></div>` + genererGrilleER(sa, niveau, `${sa} - ${data.titre}`);
   zone.scrollIntoView();
 }
+function niveauDoc(){
+  if(niveau==="2ndeC" || niveau==="2ndeD") return "2nde";
+  return niveau;
+}
+function filtrerParClasse(){
+  // On vide tout l'ancien affichage
+  if(document.getElementById('listeSA')) document.getElementById('listeSA').innerHTML="";
+  if(document.getElementById('resultat')) document.getElementById('resultat').innerHTML="";
+  if(document.getElementById('pack')) document.getElementById('pack').innerHTML="";
+  if(document.getElementById('promptIA')) document.getElementById('promptIA').textContent="";
+  if(document.getElementById('searchDoc')) document.getElementById('searchDoc').value="";
+
+  // Bibliothèque + IA + PRO : visibles, mais filtrés pour cette classe seule
+  ['blocBiblio','blocPro','blocIA'].forEach(function(id){
+    let e=document.getElementById(id); if(e) e.style.display="block";
+  });
+  let ia=document.getElementById('iaNiveau');
+  if(ia) ia.value = niveau;
+
+  // Boutons progression : seulement ceux de la classe
+  let mapProg={"6eme":"boutonsProg6","5eme":"boutonsProg5","4eme":"boutonsProg4","3eme":"boutonsProg3"};
+  Object.values(mapProg).forEach(function(id){
+    let e=document.getElementById(id); if(e) e.style.display="none";
+  });
+  if(mapProg[niveau]){
+    let e=document.getElementById(mapProg[niveau]); if(e) e.style.display="block";
+  }
+
+  // Le bloc cours/pack 6ème ne sert que pour 6ème et 2nde
+  let bloc=document.getElementById('bloc6eme');
+  if(bloc) bloc.style.display = (niveau==="6eme" || niveau==="2ndeC" || niveau==="2ndeD") ? "block" : "none";
+
+  rechercherDoc(); // filtré par classe, voir étape 3
+}
+
 function changerNiveau(nv){
   niveau = nv;
-  if(document.getElementById('btn6')) document.getElementById('btn6').className = nv==="6eme" ? "btn blue" : "btn grey";
-  if(document.getElementById('btn5')) document.getElementById('btn5').className = nv==="5eme" ? "btn blue" : "btn grey";
-  if(document.getElementById('btn4')) document.getElementById('btn4').className = nv==="4eme" ? "btn blue" : "btn grey";
-  if(document.getElementById('btn3')) document.getElementById('btn3').className = nv==="3eme" ? "btn blue" : "btn grey";
-  if(document.getElementById('titreNiveau')) document.getElementById('titreNiveau').innerHTML = nv==="6eme" ? 'PCT <span style="color:#ff7a00">6ème</span>' : nv==="5eme" ? 'PCT <span style="color:#ff7a00">5ème</span>' : nv==="4eme" ? 'PCT <span style="color:#ff7a00">4ème</span>' : 'PCT <span style="color:#ff7a00">3ème</span>';
-  if(document.getElementById('boutonsProg6')) document.getElementById('boutonsProg6').style.display = nv==="6eme" ? "block" : "none";
-  if(document.getElementById('boutonsProg5')) document.getElementById('boutonsProg5').style.display = nv==="5eme" ? "block" : "none";
-  if(document.getElementById('boutonsProg4')) document.getElementById('boutonsProg4').style.display = nv==="4eme" ? "block" : "none";
-  if(document.getElementById('boutonsProg3')) document.getElementById('boutonsProg3').style.display = nv==="3eme" ? "block" : "none";
-  if(document.getElementById('bloc6eme')) document.getElementById('bloc6eme').style.display = nv==="6eme" ? "block" : "none";
-  if(nv==="4eme"){ if(document.getElementById('saList')) document.getElementById('saList').innerHTML=""; if(document.getElementById('pack')) document.getElementById('pack').innerHTML=""; afficherSA4eme(); }
-  else if(nv==="5eme"){ if(document.getElementById('saList')) document.getElementById('saList').innerHTML=""; if(document.getElementById('pack')) document.getElementById('pack').innerHTML=""; afficherSA5eme(); }
-  else if(nv==="3eme"){ if(document.getElementById('saList')) document.getElementById('saList').innerHTML=""; if(document.getElementById('pack')) document.getElementById('pack').innerHTML=""; afficherSA3eme(); }
-  else { if(document.getElementById('listeSA')) document.getElementById('listeSA').innerHTML=""; if(document.getElementById('resultat')) document.getElementById('resultat').innerHTML=""; renderSA(); rechercher(); generer(); window.scrollTo(0,400); }
+  cur = "SA1";
+  document.getElementById('choixSerie2nde').style.display='none';
+  ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
+    let b=document.getElementById(id); if(b) b.className="btn grey";
+  });
+  let btnId={"6eme":"btn6","5eme":"btn5","4eme":"btn4","3eme":"btn3"}[nv];
+  if(btnId) document.getElementById(btnId).className="btn blue";
+  let btn2=document.getElementById('btn2'); if(btn2) btn2.textContent="📓 2nde";
+
+  let label={"6eme":"6ème","5eme":"5ème","4eme":"4ème","3eme":"3ème"}[nv];
+  document.getElementById('titreNiveau').innerHTML='PCT <span style="color:#ff7a00">'+label+'</span>';
+
+  filtrerParClasse();
+
+  if(nv==="5eme") afficherSA5eme();
+  else if(nv==="4eme") afficherSA4eme();
+  else if(nv==="3eme") afficherSA3eme();
+  else { renderSA(); rechercher(); generer(); }
+  window.scrollTo(0,400);
 }
 function afficherSA3eme(){
   let zone = document.getElementById('listeSA');
@@ -471,7 +523,8 @@ function rechercherDoc(){
   let zone = document.getElementById('listeDocs');
   if(!input || !zone) return;
   let q=(input.value||"").toLowerCase();
-  let liste = DOCS.filter(d => (d.nom+" "+d.niveau+" "+d.type).toLowerCase().includes(q));
+let liste = DOCS.filter(d => d.niveau===niveauDoc() && (d.nom+" "+d.niveau+" "+d.type).toLowerCase().includes(q));
+if(liste.length===0 && !q){ zone.innerHTML="<p>Aucun document "+niveau+" dans la bibliothèque pour l'instant.</p>"; return; }
   if(liste.length===0){ zone.innerHTML="<p>❌ Aucun document trouvé.</p>"; return; }
   zone.innerHTML = liste.map(d=>{
     let aPayer = false;
