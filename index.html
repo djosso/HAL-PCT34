@@ -352,7 +352,7 @@ function deverrouillerAdmin(){
   if(mdp === "PCT2026"){ adminOK = true; alert("✅ Admin débloqué"); document.getElementById('adminZone').style.display="block"; }
   else { alert("❌ Mauvais mot de passe"); }
 }
-  // --- INSCRIPTION HAL ---
+ // --- INSCRIPTION HAL ---
 function entrerSansInscription(){
   let code = prompt("Code Admin :");
   if(code === "PCT2026"){
@@ -361,6 +361,23 @@ function entrerSansInscription(){
   } else {
     alert("❌ Mauvais code");
   }
+}
+function validerInscription(){
+  let nom = document.getElementById('insNom').value.trim();
+  let tel = document.getElementById('insTel').value.trim();
+  let classe = document.getElementById('insClasse').value;
+  let etab = document.getElementById('insEtab').value.trim();
+  if(!nom || !tel){ alert("Mets ton Nom et ton numéro WhatsApp"); return; }
+  let user = {nom:nom, tel:tel, classe:classe, etab:etab, date:new Date().toLocaleString()};
+  try{ localStorage.setItem('halUser', JSON.stringify(user)); }catch(e){}
+  document.getElementById('ecranInscription').style.display='none';
+  alert("Bienvenue " + nom + " ! 🎉");
+  window.scrollTo(0,0);
+  fetch("https://formsubmit.co/ajax/nebeza", {
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({subject:"NOUVEL INSCRIT HAL-PCT - "+nom, Nom:nom, Telephone:tel, Classe:classe, Etablissement:etab, Date:user.date, _template:"table"})
+  }).catch(()=>{});
 }
 function rechercherDoc(){
   let input = document.getElementById('searchDoc');
@@ -376,7 +393,6 @@ function rechercherDoc(){
     if(d.type === "Guide" || d.type === "Programme"){ aPayer = localStorage.getItem('halProGuide')!=='oui'; fonctionPayer="payerGuide()"; prix="300F"; }
     else if(d.type.includes("Épreuve")){ aPayer = localStorage.getItem('halProEpreuves')!=='oui'; fonctionPayer="payerEpreuves()"; prix="500F"; }
     else { aPayer = localStorage.getItem('halProFiches')!=='oui'; }
-
     if(!aPayer){
       return `<div class="card"><b>${d.nom}</b><br><span class="badge">${d.niveau} • ${d.type}</span><br><a href="${d.fichier}" download><button class="btn blue">⬇️ Télécharger</button></a></div>`;
     } else {
@@ -447,27 +463,24 @@ changerProg();
 renderSA();
 rechercher();
 generer();
- // --- VÉRIFIER SI DÉJÀ INSCRIT - VERSION CORRIGÉE ---
 window.addEventListener('load', function(){
   let deja = localStorage.getItem('halUser');
   if(deja){
-    let u = JSON.parse(deja);
     let ecran = document.getElementById('ecranInscription');
     if(ecran) ecran.style.display = 'none';
-    console.log("Déjà inscrit : " + u.nom);
   }
 });
 </script>
-  <div style="text-align:center; padding:20px; background:#0f3d2e; color:white; margin-top:30px; border-radius:12px;">
+
+<div style="text-align:center; padding:20px; background:#0f3d2e; color:white; margin-top:30px; border-radius:12px;">
   <h3>📞 Contact</h3>
-  <p>HAL - PCT </p>
+  <p>HAL - PCT</p>
   <p>✉️ Email : <a href="mailto:adonailuc80@gmail.com" style="color:#ffdd57;">adonailuc80@gmail.com</a></p>
   <p>📱 Téléphone / WhatsApp : <a href="tel:+2290196442279" style="color:#ffdd57;">+229 01 96 44 22 79</a></p>
 </div>
-</body>
-  <body>
-<!-- INSCRIPTION OBLIGATOIRE HAL - ICI, EN HAUT -->
-<div id="ecranInscription" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0b4a8a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px">
+
+<!-- INSCRIPTION OBLIGATOIRE HAL -->
+<div id="ecranInscription" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0b4a8a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box">
   <div style="background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:center">
     <div style="font-size:32px;font-weight:900;color:#0b4a8a">HAL <span style="color:#ff7a00">PCT</span></div>
     <p style="margin:4px 0;color:#666">Inscris-toi pour accéder à l'appli</p>
@@ -482,10 +495,10 @@ window.addEventListener('load', function(){
     </select>
     <input id="insEtab" placeholder="Établissement Ex: CEG Gbèto">
     <button class="btn orange" style="width:100%;margin-top:10px" onclick="validerInscription()">✅ ENTRER DANS L'APPLI →</button>
-    <button class="btn grey" style="width:100%;margin-top:8px" onclick="entrerSansInscription()">👑 Je suis l'Admin - Entrer sans s'inscrire</button>
     <p style="font-size:12px;color:#888">En t'inscrivant, tu acceptes de recevoir les infos HAL sur WhatsApp.</p>
+    <p style="font-size:11px;color:#ccc;margin-top:10px;cursor:pointer" onclick="entrerSansInscription()">admin</p>
   </div>
 </div>
 
-<div id="ecranDemarrage" ...>
+</body>
 </html>
