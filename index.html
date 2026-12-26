@@ -40,24 +40,10 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <button id="btn3" class="btn grey" onclick="changerNiveau('3eme')">📕 3ème</button>
   <button id="btn2" class="btn grey" onclick="ouvrirChoix2nde()">📓 2nde</button>
 
-function choisirSerie2nde(serie){
-  document.getElementById('choixSerie2nde').style.display='none';
-  niveau = serie;
-  cur = 'SA1';
-  try{ localStorage.setItem('halNiveau', serie); }catch(e){}
-  ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
-    let b=document.getElementById(id); if(b) b.className='btn grey';
-  });
-  let btn2=document.getElementById('btn2');
-  btn2.className='btn blue';
-  btn2.textContent = (serie==='2ndeC') ? '📘 2nde C' : '📙 2nde D';
-  document.getElementById('titreNiveau').innerHTML='PCT <span style="color:#ff7a00">'+(serie==='2ndeC'?'2nde C':'2nde D')+'</span>';
-
-  filtrerParClasse();      // <-- c'est ça qui réaffiche bloc6eme pour la 2nde
-  renderSA2nde();
-  choisir2nde('SA1');
-  window.scrollTo(0,400);
-}
+<div id="choixSerie2nde" style="display:none;width:100%;text-align:center;margin-top:10px;padding:14px;background:#eef4fb;border:2px solid #0b4a8a;border-radius:12px">
+<p style="margin:0 0 10px;font-weight:900;color:#0b4a8a">Choisis ta série en 2nde :</p>
+<button class="btn blue" onclick="choisirSerie2nde('2ndeC')">📘 2nde C</button>
+<button class="btn orange" onclick="choisirSerie2nde('2ndeD')">📙 2nde D</button>
 </div>
 <h1 id="titreNiveau" style="margin:8px 0 0;font-size:38px;color:#0b4a8a;text-align:center">PCT <span style="color:#ff7a00">6ème</span></h1>
 <p style="margin:4px 0">📖 Cours - 📄 Fiches - 📝 Épreuves + ✅ Corrigés</p>
@@ -457,7 +443,12 @@ const DATA_2NDE = {
 };
 const DATA_2NDE_C = DATA_2NDE;
 const DATA_2NDE_D = DATA_2NDE;
-
+function ouvrirChoix2nde(){
+  let z = document.getElementById('choixSerie2nde');
+  if(z) z.style.display = (z.style.display === 'none' || !z.style.display) ? 'block' : 'none';
+  document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">2nde</span>';
+  document.getElementById('listeSA').innerHTML = '';
+}
 function ouvrirChoix2nde(){
   let z = document.getElementById('choixSerie2nde');
   if(z) z.style.display = (z.style.display === 'none' || !z.style.display) ? 'block' : 'none';
@@ -478,15 +469,13 @@ function choisirSerie2nde(serie){
     btn2.className = 'btn blue';
     btn2.textContent = (serie === '2ndeC') ? '📘 2nde C' : '📙 2nde D';
   }
-
   let titre = document.getElementById('titreNiveau');
   if(titre) titre.innerHTML = 'PCT <span style="color:#ff7a00">' + (serie === '2ndeC' ? '2nde C' : '2nde D') + '</span>';
-
+   filtrerParClasse();
   renderSA2nde();
   choisir2nde('SA1');
   window.scrollTo(0,400);
 }
-
 function renderSA2nde(){
   let zone = document.getElementById('saList');
   if(!zone) return;
@@ -495,7 +484,6 @@ function renderSA2nde(){
     return `<button class="card ${debloque?'':'locked'}" style="text-align:left;cursor:pointer" onclick="choisir2nde('${k}')"><b>${k} - ${DATA_2NDE[k].titre}</b><br><span class="badge">${DATA_2NDE[k].cd} ${DATA_2NDE[k].duree ? '• '+DATA_2NDE[k].duree : ''}</span><br><small>${debloque?'✅ Débloqué - Cliquer':'🔒 Bloqué - Pas encore vu (seuil '+DATA_2NDE[k].seuil+'%)'}</small></button>`;
   }).join('');
 }
-
 function choisir2nde(k){
   if(prog < DATA_2NDE[k].seuil){
     alert("Cette SA est encore bloquée. Progression actuelle "+prog+"%. Seuil pour "+k+" : "+DATA_2NDE[k].seuil+"%.");
@@ -639,96 +627,5 @@ window.addEventListener('load', function(){
     <p style="font-size:11px;color:#ccc;margin-top:10px;cursor:pointer" onclick="entrerSansInscription()">admin</p>
   </div>
 </div>
-<!-- ===== CORRECTION HAL V2 - NE PAS DEPLACER ===== -->
-<script>
-(function(){
-  // 1. NETTOYAGE FORT : enlever toute écriture de code affichée à l'écran
-  function nettoyer(){
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    var aEffacer = [];
-    while(walker.nextNode()){
-      var t = walker.currentNode.nodeValue || '';
-      if(t.indexOf('function choisirSerie2nde') > -1 ||
-         t.indexOf('filtrerParClasse();') > -1 ||
-         t.indexOf('renderSA2nde();') > -1 ||
-         t.indexOf("document.getElementById('choixSerie2nde')") > -1){
-        aEffacer.push(walker.currentNode);
-      }
-    }
-    aEffacer.forEach(function(n){ n.nodeValue = ''; });
-  }
-  nettoyer();
-  setTimeout(nettoyer, 300);
-
-  // 2. Recréer le choix C/D s'il manque, et le mettre au bon endroit
-  var btn2 = document.getElementById('btn2');
-  var choix = document.getElementById('choixSerie2nde');
-  if(!choix && btn2){
-    choix = document.createElement('div');
-    choix.id = 'choixSerie2nde';
-    choix.innerHTML = '<p style="margin:0 0 10px;font-weight:900;color:#0b4a8a">Choisis ta série en 2nde :</p>'
-      + '<button class="btn blue" style="min-width:130px" onclick="choisirSerie2nde(\'2ndeC\')">📘 2nde C</button> '
-      + '<button class="btn orange" style="min-width:130px" onclick="choisirSerie2nde(\'2ndeD\')">📙 2nde D</button>'
-      + '<br><button class="btn grey" style="margin-top:8px" onclick="document.getElementById(\'choixSerie2nde\').style.display=\'none\'">Annuler</button>';
-    btn2.parentNode.insertBefore(choix, btn2.nextSibling);
-  }
-  if(choix){
-    choix.style.cssText = 'display:none;width:100%;text-align:center;margin-top:10px;padding:14px;background:#eef4fb;border:2px solid #0b4a8a;border-radius:12px';
-  }
-
-  // 3. CLIC 2nde = on quitte immédiatement l'ancienne classe
-  window.ouvrirChoix2nde = function(){
-    nettoyer();
-    niveau = '2nde';
-    cur = 'SA1';
-    ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
-      var b = document.getElementById(id); if(b) b.className = 'btn grey';
-    });
-    if(btn2){ btn2.className = 'btn blue'; btn2.textContent = '📓 2nde'; }
-    document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">2nde</span>';
-
-    // On vide l'ancienne classe, 3ème ou autre, pour ne rien mélanger
-    ['listeSA','resultat','pack','saList','coursZone','listeDocs'].forEach(function(id){
-      var e = document.getElementById(id); if(e) e.innerHTML = '';
-    });
-    var bloc = document.getElementById('bloc6eme');
-    if(bloc) bloc.style.display = 'none';
-
-    var z = document.getElementById('choixSerie2nde');
-    z.style.display = 'block';
-    z.scrollIntoView({behavior:'smooth', block:'center'});
-  };
-
-  // 4. CLIC C ou D = on affiche seulement cette série
-  window.choisirSerie2nde = function(serie){
-    document.getElementById('choixSerie2nde').style.display = 'none';
-    niveau = serie; cur = 'SA1';
-    try{ localStorage.setItem('halNiveau', serie); }catch(e){}
-    ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
-      var b = document.getElementById(id); if(b) b.className = 'btn grey';
-    });
-    if(btn2){
-      btn2.className = 'btn blue';
-      btn2.textContent = (serie === '2ndeC') ? '📘 2nde C' : '📙 2nde D';
-    }
-    document.getElementById('titreNiveau').innerHTML =
-      'PCT <span style="color:#ff7a00">' + (serie === '2ndeC' ? '2nde C' : '2nde D') + '</span>';
-    filtrerParClasse();
-    renderSA2nde();
-    choisir2nde('SA1');
-    nettoyer();
-    window.scrollTo(0,400);
-  };
-
-  // 5. Démarrage propre, sans écritures parasites
-  niveau = '6eme'; cur = 'SA1';
-  if(typeof filtrerParClasse === 'function') filtrerParClasse();
-  if(typeof renderSA === 'function') renderSA();
-  if(typeof rechercher === 'function') rechercher();
-  if(typeof generer === 'function') generer();
-  nettoyer();
-})();
-</script>
-<!-- ===== FIN CORRECTION HAL V2 ===== -->
 </body>
 </html>
