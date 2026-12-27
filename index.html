@@ -58,9 +58,7 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <button class="btn orange" onclick="choisirSerieTle('TleD')">📙 Tle D</button>
 </div>
 <h1 id="titreNiveau" style="margin:8px 0 0;font-size:38px;color:#0b4a8a;text-align:center">PCT <span style="color:#ff7a00">6ème</span></h1>
-<p style="margin:4px 0;text-align:center">📖 Cours - 📄 Fiches - 📝 Épreuves + ✅ Corrigés</p>
-<p style="text-align:center">Physique - Chimie - Technologie | Bénin | 6ème - 5ème - 4ème - 3ème - 2nde</p>
-  
+<p style="text-align:center">Physique - Chimie - Technologie | Bénin | 6ème - 5ème - 4ème - 3ème - 2nde - 1ère - Tle</p>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px">
 <button class="btn blue" onclick="allerApprenant()">🎓 Espace Apprenant<br><small>Cours, fiches et exercices</small></button>
 <button class="btn orange" onclick="allerCollegue()">👥 Espace Collègue<br><small>Pack à télécharger</small></button>
@@ -148,7 +146,7 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <div id="blocIA" class="card" style="border:2px dashed #ff7a00;background:#fff7e6">
   <h2>🤖 Générateur IA - Document NOUVEAU, INÉDIT</h2>
 <p>L'IA utilise tes documents comme <b>guides</b>, elle ne recopie <b>jamais</b> l'exemple. Elle crée un document nouveau selon tes exigences. Ressources de base : <a href="https://drive.google.com/drive/folders/1gGNNg3TxttQ0knUYJXKEbVDfqBUeraz6" target="_blank">HAL-PCT-Ressources Drive</a></p>
-<label>Niveau : <select id="iaNiveau"><option value="6eme">6ème</option><option value="5eme">5ème</option><option value="4eme">4ème</option><option value="3eme">3ème</option><option value="2ndeC">2nde C</option><option value="2ndeD">2nde D</option></select></label>
+<label>Niveau : <select id="iaNiveau"><option value="6eme">6ème</option><option value="5eme">5ème</option><option value="4eme">4ème</option><option value="3eme">3ème</option><option value="2ndeC">2nde C</option><option value="2ndeD">2nde D</option><option value="1ereC">1ère C</option><option value="1ereD">1ère D</option><option value="TleC">Tle C</option><option value="TleD">Tle D</option></select></label>
 <label>Ce que tu veux générer : <select id="iaType"><option>Fiche Apprenante</option><option>Fiche Enseignante (Fiche Pédagogique)</option><option>Épreuve + Corrigé + Grille C1/C2/C3</option><option>Guide - Extrait SA</option><option>Programme - Extrait SA</option></select></label>
 <label style="display:block;margin:8px 0"><input type="checkbox" id="iaSansSA" onchange="toggleSA()"> <b>⬜ Sans SA précise - Programme complet / Toutes les SA</b></label>
 <label>SA à combiner (coche 1 à 3 SA) :</label>
@@ -470,13 +468,18 @@ SA6:{titre:"Physique atomique et nucléaire",lecons:[]}
 const DATA_TLE_C = DATA_TLE;
 const DATA_TLE_D = DATA_TLE;
 function ouvrirChoix2nde(){
+  ['choixSerie1ere','choixSerieTle'].forEach(function(id){
+    let z=document.getElementById(id); if(z) z.style.display='none';
+  });
   let z = document.getElementById('choixSerie2nde');
   if(z) z.style.display = (z.style.display === 'none' || !z.style.display) ? 'block' : 'none';
-  ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
+  ['btn6','btn5','btn4','btn3','btn2','btn1','btnT'].forEach(function(id){
     let b = document.getElementById(id); if(b) b.className = 'btn grey';
   });
   document.getElementById('btn2').className = 'btn blue';
   document.getElementById('btn2').textContent = '📓 2nde';
+  document.getElementById('btn1').textContent = '📓 1ère';
+  document.getElementById('btnT').textContent = '🎓 Tle';
   document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">2nde</span>';
   document.getElementById('listeSA').innerHTML = '';
 }
@@ -485,11 +488,12 @@ function choisirSerie2nde(serie){
   niveau = serie;
   cur = 'SA1';
   try{ localStorage.setItem('halNiveau', serie); }catch(e){}
-
-  ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
+  ['btn6','btn5','btn4','btn3','btn2','btn1','btnT'].forEach(function(id){
     let b = document.getElementById(id);
     if(b) b.className = 'btn grey';
   });
+  document.getElementById('btn1').textContent = '📓 1ère';
+  document.getElementById('btnT').textContent = '🎓 Tle';
   let btn2 = document.getElementById('btn2');
   if(btn2){
     btn2.className = 'btn blue';
@@ -497,18 +501,10 @@ function choisirSerie2nde(serie){
   }
   let titre = document.getElementById('titreNiveau');
   if(titre) titre.innerHTML = 'PCT <span style="color:#ff7a00">' + (serie === '2ndeC' ? '2nde C' : '2nde D') + '</span>';
-   filtrerParClasse();
+  filtrerParClasse();
   renderSA2nde();
   choisir2nde('SA1');
   window.scrollTo(0,400);
-}
-function dataSerie(){
-  if(niveau==='1ereC') return DATA_1ERE_C;
-  if(niveau==='1ereD') return DATA_1ERE_D;
-  if(niveau==='TleC') return DATA_TLE_C;
-  if(niveau==='TleD') return DATA_TLE_D;
-  if(niveau==='2ndeD') return DATA_2NDE_D;
-  return DATA_2NDE;
 }
 function nomSerie(){
   let noms={'2ndeC':'2nde C','2ndeD':'2nde D','1ereC':'1ère C','1ereD':'1ère D','TleC':'Tle C','TleD':'Tle D'};
