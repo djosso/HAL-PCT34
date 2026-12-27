@@ -587,7 +587,8 @@ function choisirSerieTle(serie){
   if(niveau==='TleC') return DATA_TLE_C;
   if(niveau==='TleD') return DATA_TLE_D;
   if(niveau==='2ndeD') return DATA_2NDE_D;
-  return DATA_2NDE;
+    return DATA_2NDE;
+}
 // Pour le Générateur IA : il doit reconnaître 2ndeC et 2ndeD
 const _ancienGetDataNiveau = (typeof getDataNiveau === 'function') ? getDataNiveau : null;
 function getDataNiveau2(niv){
