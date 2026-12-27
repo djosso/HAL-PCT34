@@ -39,11 +39,23 @@ h3{margin-top:18px;border-left:5px solid #0b4a8a;padding-left:8px}
 <button id="btn4" class="btn grey" onclick="changerNiveau('4eme')">📙 4ème</button>
 <button id="btn3" class="btn grey" onclick="changerNiveau('3eme')">📕 3ème</button>
 <button id="btn2" class="btn grey" onclick="ouvrirChoix2nde()">📓 2nde</button>
+  <button id="btn1" class="btn grey" onclick="ouvrirChoix1ere()">📓 1ère</button>
+<button id="btnT" class="btn grey" onclick="ouvrirChoixTle()">🎓 Tle</button>
 </div>
 <div id="choixSerie2nde" style="display:none;max-width:420px;margin:10px auto;text-align:center;padding:14px;background:#eef4fb;border:2px solid #0b4a8a;border-radius:12px">
 <p style="margin:0 0 10px;font-weight:900;color:#0b4a8a">Choisis ta série en 2nde :</p>
 <button class="btn blue" onclick="choisirSerie2nde('2ndeC')">📘 2nde C</button>
 <button class="btn orange" onclick="choisirSerie2nde('2ndeD')">📙 2nde D</button>
+</div>
+  <div id="choixSerie1ere" style="display:none;max-width:420px;margin:10px auto;text-align:center;padding:14px;background:#eef4fb;border:2px solid #0b4a8a;border-radius:12px">
+<p style="margin:0 0 10px;font-weight:900;color:#0b4a8a">Choisis ta série en 1ère :</p>
+<button class="btn blue" onclick="choisirSerie1ere('1ereC')">📘 1ère C</button>
+<button class="btn orange" onclick="choisirSerie1ere('1ereD')">📙 1ère D</button>
+</div>
+<div id="choixSerieTle" style="display:none;max-width:420px;margin:10px auto;text-align:center;padding:14px;background:#fff3e6;border:2px solid #ff7a00;border-radius:12px">
+<p style="margin:0 0 10px;font-weight:900;color:#ff7a00">Choisis ta série en Terminale :</p>
+<button class="btn blue" onclick="choisirSerieTle('TleC')">📘 Tle C</button>
+<button class="btn orange" onclick="choisirSerieTle('TleD')">📙 Tle D</button>
 </div>
 <h1 id="titreNiveau" style="margin:8px 0 0;font-size:38px;color:#0b4a8a;text-align:center">PCT <span style="color:#ff7a00">6ème</span></h1>
 <p style="margin:4px 0;text-align:center">📖 Cours - 📄 Fiches - 📝 Épreuves + ✅ Corrigés</p>
@@ -444,6 +456,26 @@ const DATA_2NDE = {
 };
 const DATA_2NDE_C = DATA_2NDE;
 const DATA_2NDE_D = DATA_2NDE;
+  const DATA_1ERE = {
+SA1:{titre:"L'énergie mécanique au service du développement",lecons:[]},
+SA2:{titre:"Étude de quelques composés organiques et leurs propriétés",lecons:[]},
+SA3:{titre:"Réalisation d'une source de tension électrique continue stabilisée",lecons:[]},
+SA4:{titre:"Réactions conjuguées d'oxydation et de réduction",lecons:[]},
+SA5:{titre:"Température et chaleur",lecons:[]},
+SA6:{titre:"Vibration, propagation et interférences",lecons:[]}
+};
+const DATA_1ERE_C = DATA_1ERE;
+const DATA_1ERE_D = DATA_1ERE;
+const DATA_TLE = {
+SA1:{titre:"Champs de forces et interactions",lecons:[]},
+SA2:{titre:"Chimie des solutions aqueuses",lecons:[]},
+SA3:{titre:"Les oscillations mécaniques et électriques",lecons:[]},
+SA4:{titre:"Chimie organique",lecons:[]},
+SA5:{titre:"L'optique",lecons:[]},
+SA6:{titre:"Physique atomique et nucléaire",lecons:[]}
+};
+const DATA_TLE_C = DATA_TLE;
+const DATA_TLE_D = DATA_TLE;
 function ouvrirChoix2nde(){
   let z = document.getElementById('choixSerie2nde');
   if(z) z.style.display = (z.style.display === 'none' || !z.style.display) ? 'block' : 'none';
@@ -477,28 +509,88 @@ function choisirSerie2nde(serie){
   choisir2nde('SA1');
   window.scrollTo(0,400);
 }
+function dataSerie(){
+  if(niveau==='1ereC') return DATA_1ERE_C;
+  if(niveau==='1ereD') return DATA_1ERE_D;
+  if(niveau==='TleC') return DATA_TLE_C;
+  if(niveau==='TleD') return DATA_TLE_D;
+  if(niveau==='2ndeD') return DATA_2NDE_D;
+  return DATA_2NDE;
+}
+function nomSerie(){
+  let noms={'2ndeC':'2nde C','2ndeD':'2nde D','1ereC':'1ère C','1ereD':'1ère D','TleC':'Tle C','TleD':'Tle D'};
+  return noms[niveau] || niveau;
+}
 function renderSA2nde(){
   let zone = document.getElementById('saList');
   if(!zone) return;
-  zone.innerHTML = Object.keys(DATA_2NDE).map(function(k){
-    let debloque = prog >= DATA_2NDE[k].seuil;
-    return `<button class="card ${debloque?'':'locked'}" style="text-align:left;cursor:pointer" onclick="choisir2nde('${k}')"><b>${k} - ${DATA_2NDE[k].titre}</b><br><span class="badge">${DATA_2NDE[k].cd} ${DATA_2NDE[k].duree ? '• '+DATA_2NDE[k].duree : ''}</span><br><small>${debloque?'✅ Débloqué - Cliquer':'🔒 Bloqué - Pas encore vu (seuil '+DATA_2NDE[k].seuil+'%)'}</small></button>`;
+  let D = dataSerie();
+  zone.innerHTML = Object.keys(D).map(function(k){
+    let seuil = D[k].seuil || 0;
+    let debloque = prog >= seuil;
+    return `<button class="card ${debloque?'':'locked'}" style="text-align:left;cursor:pointer" onclick="choisir2nde('${k}')"><b>${k} - ${D[k].titre}</b><br><span class="badge">${D[k].cd || nomSerie()} ${D[k].duree ? '• '+D[k].duree : ''}</span><br><small>${debloque?'✅ Débloqué - Cliquer':'🔒 Bloqué - Pas encore vu (seuil '+seuil+'%)'}</small></button>`;
   }).join('');
 }
 function choisir2nde(k){
-  if(prog < DATA_2NDE[k].seuil){
-    alert("Cette SA est encore bloquée. Progression actuelle "+prog+"%. Seuil pour "+k+" : "+DATA_2NDE[k].seuil+"%.");
+  let D = dataSerie();
+  let seuil = D[k].seuil || 0;
+  if(prog < seuil){
+    alert("Cette SA est encore bloquée. Progression actuelle "+prog+"%. Seuil pour "+k+" : "+seuil+"%.");
     return;
   }
   cur = k;
   let s = document.getElementById('saChoisie');
-  if(s) s.textContent = k + " - " + DATA_2NDE[k].titre;
+  if(s) s.textContent = k + " - " + D[k].titre;
   let lock = document.getElementById('saLock');
   if(lock) lock.textContent = "";
   let zone = document.getElementById('coursZone');
-  if(zone) zone.innerHTML = `<p><b>Cours ${k} - ${DATA_2NDE[k].titre}</b> (${DATA_2NDE[k].cd})</p><p>${DATA_2NDE[k].cours}</p>`;
+  if(zone) zone.innerHTML = `<p><b>Cours ${k} - ${D[k].titre}</b> (${D[k].cd || nomSerie()})</p><p>${D[k].cours || "Cours en cours d'ajout pour cette SA."}</p>`;
   let pack = document.getElementById('pack');
-  if(pack) pack.innerHTML = `<p><b>${niveau === '2ndeC' ? '2nde C' : '2nde D'} - ${k}</b><br>${DATA_2NDE[k].titre}<br><br>Pack complet 2nde en cours d'ajout : cours détaillé, fiche et épreuve arrivent SA par SA.</p>`;
+  if(pack) pack.innerHTML = `<p><b>${nomSerie()} - ${k}</b><br>${D[k].titre}<br><br>Pack complet en cours d'ajout : cours détaillé, fiche et épreuve arrivent SA par SA.</p>`;
+}
+  function ouvrirChoix1ere(){
+  niveau = '1ereC'; cur = 'SA1';
+  ['choixSerie2nde','choixSerieTle'].forEach(function(id){let z=document.getElementById(id); if(z) z.style.display='none';});
+  let z = document.getElementById('choixSerie1ere'); if(z) z.style.display = 'block';
+  ['btn6','btn5','btn4','btn3','btn2','btn1','btnT'].forEach(function(id){let b=document.getElementById(id); if(b) b.className='btn grey';});
+  document.getElementById('btn2').textContent = '📓 2nde';
+  document.getElementById('btnT').textContent = '🎓 Tle';
+  document.getElementById('btn1').className = 'btn blue';
+  document.getElementById('btn1').textContent = '📓 1ère';
+  document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">1ère</span>';
+  filtrerParClasse(); renderSA2nde(); choisir2nde('SA1');
+}
+function choisirSerie1ere(serie){
+  niveau = serie; cur = 'SA1';
+  let z = document.getElementById('choixSerie1ere'); if(z) z.style.display = 'none';
+  let b = document.getElementById('btn1');
+  b.className = 'btn blue';
+  b.textContent = serie === '1ereC' ? '📘 1ère C' : '📙 1ère D';
+  document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">' + nomSerie() + '</span>';
+  filtrerParClasse(); renderSA2nde(); choisir2nde('SA1');
+  window.scrollTo(0,400);
+}
+function ouvrirChoixTle(){
+  niveau = 'TleC'; cur = 'SA1';
+  ['choixSerie2nde','choixSerie1ere'].forEach(function(id){let z=document.getElementById(id); if(z) z.style.display='none';});
+  let z = document.getElementById('choixSerieTle'); if(z) z.style.display = 'block';
+  ['btn6','btn5','btn4','btn3','btn2','btn1','btnT'].forEach(function(id){let b=document.getElementById(id); if(b) b.className='btn grey';});
+  document.getElementById('btn2').textContent = '📓 2nde';
+  document.getElementById('btn1').textContent = '📓 1ère';
+  document.getElementById('btnT').className = 'btn blue';
+  document.getElementById('btnT').textContent = '🎓 Tle';
+  document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">Tle</span>';
+  filtrerParClasse(); renderSA2nde(); choisir2nde('SA1');
+}
+function choisirSerieTle(serie){
+  niveau = serie; cur = 'SA1';
+  let z = document.getElementById('choixSerieTle'); if(z) z.style.display = 'none';
+  let b = document.getElementById('btnT');
+  b.className = 'btn blue';
+  b.textContent = serie === 'TleC' ? '📘 Tle C' : '📙 Tle D';
+  document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">' + nomSerie() + '</span>';
+  filtrerParClasse(); renderSA2nde(); choisir2nde('SA1');
+  window.scrollTo(0,400);
 }
 
 // Pour le Générateur IA : il doit reconnaître 2ndeC et 2ndeD
