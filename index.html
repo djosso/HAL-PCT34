@@ -447,6 +447,11 @@ const DATA_2NDE_D = DATA_2NDE;
 function ouvrirChoix2nde(){
   let z = document.getElementById('choixSerie2nde');
   if(z) z.style.display = (z.style.display === 'none' || !z.style.display) ? 'block' : 'none';
+  ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
+    let b = document.getElementById(id); if(b) b.className = 'btn grey';
+  });
+  document.getElementById('btn2').className = 'btn blue';
+  document.getElementById('btn2').textContent = '📓 2nde';
   document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">2nde</span>';
   document.getElementById('listeSA').innerHTML = '';
 }
