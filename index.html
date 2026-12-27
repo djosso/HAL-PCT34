@@ -334,21 +334,16 @@ function niveauDoc(){
   return niveau;
 }
 function filtrerParClasse(){
-  // On vide tout l'ancien affichage
   if(document.getElementById('listeSA')) document.getElementById('listeSA').innerHTML="";
   if(document.getElementById('resultat')) document.getElementById('resultat').innerHTML="";
   if(document.getElementById('pack')) document.getElementById('pack').innerHTML="";
   if(document.getElementById('promptIA')) document.getElementById('promptIA').textContent="";
   if(document.getElementById('searchDoc')) document.getElementById('searchDoc').value="";
-
-  // Bibliothèque + IA + PRO : visibles, mais filtrés pour cette classe seule
   ['blocBiblio','blocPro','blocIA'].forEach(function(id){
     let e=document.getElementById(id); if(e) e.style.display="block";
   });
   let ia=document.getElementById('iaNiveau');
   if(ia) ia.value = niveau;
-
-  // Boutons progression : seulement ceux de la classe
   let mapProg={"6eme":"boutonsProg6","5eme":"boutonsProg5","4eme":"boutonsProg4","3eme":"boutonsProg3"};
   Object.values(mapProg).forEach(function(id){
     let e=document.getElementById(id); if(e) e.style.display="none";
@@ -356,30 +351,28 @@ function filtrerParClasse(){
   if(mapProg[niveau]){
     let e=document.getElementById(mapProg[niveau]); if(e) e.style.display="block";
   }
-
-  // Le bloc cours/pack 6ème ne sert que pour 6ème et 2nde
+  let series=["2ndeC","2ndeD","1ereC","1ereD","TleC","TleD"];
   let bloc=document.getElementById('bloc6eme');
-  if(bloc) bloc.style.display = (niveau==="6eme" || niveau==="2ndeC" || niveau==="2ndeD") ? "block" : "none";
-
-  rechercherDoc(); // filtré par classe, voir étape 3
+  if(bloc) bloc.style.display = (niveau==="6eme" || series.indexOf(niveau)>=0) ? "block" : "none";
+  rechercherDoc();
 }
-
 function changerNiveau(nv){
   niveau = nv;
   cur = "SA1";
-  document.getElementById('choixSerie2nde').style.display='none';
-  ['btn6','btn5','btn4','btn3','btn2'].forEach(function(id){
+  ['choixSerie2nde','choixSerie1ere','choixSerieTle'].forEach(function(id){
+    let z=document.getElementById(id); if(z) z.style.display='none';
+  });
+  ['btn6','btn5','btn4','btn3','btn2','btn1','btnT'].forEach(function(id){
     let b=document.getElementById(id); if(b) b.className="btn grey";
   });
   let btnId={"6eme":"btn6","5eme":"btn5","4eme":"btn4","3eme":"btn3"}[nv];
   if(btnId) document.getElementById(btnId).className="btn blue";
   let btn2=document.getElementById('btn2'); if(btn2) btn2.textContent="📓 2nde";
-
+  let btn1=document.getElementById('btn1'); if(btn1) btn1.textContent="📓 1ère";
+  let btnT=document.getElementById('btnT'); if(btnT) btnT.textContent="🎓 Tle";
   let label={"6eme":"6ème","5eme":"5ème","4eme":"4ème","3eme":"3ème"}[nv];
   document.getElementById('titreNiveau').innerHTML='PCT <span style="color:#ff7a00">'+label+'</span>';
-
   filtrerParClasse();
-
   if(nv==="5eme") afficherSA5eme();
   else if(nv==="4eme") afficherSA4eme();
   else if(nv==="3eme") afficherSA3eme();
