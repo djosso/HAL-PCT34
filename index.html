@@ -450,11 +450,6 @@ function ouvrirChoix2nde(){
   document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">2nde</span>';
   document.getElementById('listeSA').innerHTML = '';
 }
-function ouvrirChoix2nde(){
-  let z = document.getElementById('choixSerie2nde');
-  if(z) z.style.display = (z.style.display === 'none' || !z.style.display) ? 'block' : 'none';
-}
-
 function choisirSerie2nde(serie){
   document.getElementById('choixSerie2nde').style.display = 'none';
   niveau = serie;
