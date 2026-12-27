@@ -468,11 +468,12 @@ SA6:{titre:"Physique atomique et nucléaire",lecons:[]}
 const DATA_TLE_C = DATA_TLE;
 const DATA_TLE_D = DATA_TLE;
 function ouvrirChoix2nde(){
+  niveau = '2ndeC'; cur = 'SA1';
   ['choixSerie1ere','choixSerieTle'].forEach(function(id){
     let z=document.getElementById(id); if(z) z.style.display='none';
   });
   let z = document.getElementById('choixSerie2nde');
-  if(z) z.style.display = (z.style.display === 'none' || !z.style.display) ? 'block' : 'none';
+  if(z) z.style.display = 'block';
   ['btn6','btn5','btn4','btn3','btn2','btn1','btnT'].forEach(function(id){
     let b = document.getElementById(id); if(b) b.className = 'btn grey';
   });
@@ -481,7 +482,7 @@ function ouvrirChoix2nde(){
   document.getElementById('btn1').textContent = '📓 1ère';
   document.getElementById('btnT').textContent = '🎓 Tle';
   document.getElementById('titreNiveau').innerHTML = 'PCT <span style="color:#ff7a00">2nde</span>';
-  document.getElementById('listeSA').innerHTML = '';
+  filtrerParClasse(); renderSA2nde(); choisir2nde('SA1');
 }
 function choisirSerie2nde(serie){
   document.getElementById('choixSerie2nde').style.display = 'none';
